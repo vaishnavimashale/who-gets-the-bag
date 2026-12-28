@@ -34,6 +34,21 @@ def test_rankings_and_fairness():
         assert abs(v / l - RESULTS[rule]["ratio"]) < 1e-9, rule
 
 
+
+def test_page_quotes_the_saved_checks():
+    r = json.loads((CODE / "robustness.json").read_text())
+    page = (CODE.parent / "demo" / "index.html").read_text(encoding="utf-8")
+    block = page[page.index('id="checks"'):page.index('id="cost-part"')]
+    real, shares = r["real"]["rules"], [r["planted"]["first_ai"][i]["ratio"] for i in (0, 2, 4)]
+    shares += [r["models"][m]["ratio"] for m in ("first_ai_boosted", "first_ai_simple")]
+    for x in shares:
+        assert f"{x * 100:.0f}%" in block, x
+    for x in (real["spender"]["ratio"], real["score"]["ratio"], real["score"]["ratio_lo"], real["score"]["ratio_hi"]):
+        assert f"{x:.1f}" in block, x
+    assert f"{r['real']['customers']:,}" in block
+
+
 if __name__ == "__main__":
     test_rankings_and_fairness()
+    test_page_quotes_the_saved_checks()
     print("All rankings and fairness ratios match.")

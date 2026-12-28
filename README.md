@@ -29,6 +29,19 @@ Averages over 500 invented datasets. The tuned AI is the fair AI with better wei
 
 ![Every mix of weights plotted by average spend and bags to resellers, with the fair and tuned AI marked](docs/weights.png)
 
+## Does it hold up?
+
+- **Without planted unfairness**, the first AI gives visitors 99% of the locals' chance. The gap grows steadily with the unfairness in the records, down to 66%.
+- **A stronger model does not help.** Gradient boosting let 1.8 bags reach resellers instead of 1.7, and trained on the unfair records it gave visitors 58% instead of 66%.
+- **On real shoppers**, the same scoring was tried on 3,345 customers of a UK online gift shop, choosing 1 in 10. The records do not say who resells, so the model predicted who would buy again, and waiting time was left out.
+
+| Rule on real shoppers | Overseas customers' chance compared with UK customers' | Likely range (90%) | Bought again within three months |
+| --- | ---: | ---: | ---: |
+| Biggest spender | 208% | 166% to 254% | 90% |
+| Fair scoring | 107% | 79% to 137% | 94% |
+
+This tests the ranking and the fairness check on real people. It does not test whether the AI can spot resellers.
+
 ## Try the demo
 
 Download the repository and open `demo/index.html` in a browser. Press **Take the tour** for a six-step guide. The site has four parts:
@@ -44,9 +57,12 @@ Download the repository and open `demo/index.html` in a browser. Press **Take th
 pip install -r requirements.txt
 python code/bag_model.py         # data and main results
 python code/experiments.py       # weight tuning and hiding resellers
+python code/robustness.py        # stronger model, no planted unfairness
 python code/make_demo_data.py    # refreshes the demo
 python tests/test_results.py     # recalculates the example separately
 ```
+
+To repeat the real-shopper check, download [Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail), save it as CSV, and add its path: `python code/robustness.py online-retail.csv`.
 
 Or open `who_gets_the_bag.ipynb`, which explains each step.
 
@@ -67,12 +83,22 @@ The written reasons come from fixed rules based on the score, not from a chatbot
 ## Limits
 
 - I planted the unfairness on purpose, to test whether the method finds and fixes it.
-- The model ranks a reseller above an honest client 82% of the time on invented data. It is untested on real people.
+- The model ranks a reseller above an honest client 82% of the time on invented data. It is untested on real resellers.
 - The data assumes that resellers spend more and are newer clients. Without that, the biggest spender rule gives them 5.9 bags, a random draw 6.0 and the fair AI 2.5.
 - Equal on average is not equal every time. Visitors fall below 80% of the locals' chance in 21% of single runs with the fair AI, and 24% with a random draw.
 - If every reseller learns to buy like an honest client, the fair AI gives them 4.9 bags.
 - The tuned weights depend on my choice that chosen clients should have waited at least 16 months on average.
+- The real shoppers are gift-shop customers, many of them wholesalers, not luxury clients. Their spending varies far more than in the invented data.
+- No interviews or user tests have been done yet.
 - Real use would need a legal and privacy review.
+
+## Research behind it
+
+- Barocas, S. and Selbst, A. D. (2016). [Big Data's Disparate Impact](https://papers.ssrn.com/abstract=2477899). *California Law Review*, 104, 671. How unfair records and stand-in signals make a model unfair.
+- Obermeyer, Z., Powers, B., Vogeli, C. and Mullainathan, S. (2019). [Dissecting racial bias in an algorithm used to manage the health of populations](https://doi.org/10.1126/science.aax2342). *Science*, 366(6464), 447-453. A real case of learning from the wrong label.
+- Rudin, C. (2019). [Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead](https://doi.org/10.1038/s42256-019-0048-x). *Nature Machine Intelligence*, 1(5), 206-215. Why this project uses a simple, readable model.
+- Kapferer, J.-N. (2012). [Abundant rarity: The key to luxury growth](https://doi.org/10.1016/j.bushor.2012.04.002). *Business Horizons*, 55(5), 453-462. How luxury brands use rarity as they grow.
+- Lewis, T. L. and Haas, B. (2014). [Managing an iconic old luxury brand in a new luxury economy: Hermès handbags in the US market](https://doi.org/10.1386/gfb.1.167_1). *Global Fashion Brands: Style, Luxury & History*, 167-178. Scarcity, purchase history and resale.
 
 ## What is in the repository
 
@@ -85,6 +111,8 @@ The written reasons come from fixed rules based on the score, not from a chatbot
 | `invented_clients.xlsx` | The clients, with weights you can change |
 
 ## Credits
+
+Real-shopper check: Chen, D. (2015). [Online Retail](https://doi.org/10.24432/C5BW33) [Dataset]. UCI Machine Learning Repository, CC BY 4.0. Only summary results are stored here.
 
 The photographs and prints in `demo/photos` are in the public domain (CC0), from Smithsonian Open Access. They do not show Orvane products, premises or clients, because Orvane is fictional.
 

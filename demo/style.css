@@ -124,3 +124,4 @@ html,button:disabled{cursor:url(photos/cursor.png) 16 2,auto;cursor:-webkit-imag
 a,button:enabled,summary,select,label[for=bags],.round,input[type=range],#mix.near{cursor:url(photos/cursor-red.png) 16 2,pointer;cursor:-webkit-image-set(url(photos/cursor-red.png) 1x,url(photos/cursor-red-2x.png) 2x) 16 2,pointer;cursor:image-set(url(photos/cursor-red.png) 1x,url(photos/cursor-red-2x.png) 2x) 16 2,pointer}
 input[type=number]{cursor:text}
 .part{overflow-x:clip}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px;margin-top:36px}@media(max-width:1000px){.trio{grid-template-columns:1fr;gap:28px}.trio p{max-width:36em}}

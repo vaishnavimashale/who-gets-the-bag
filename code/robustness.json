@@ -1,0 +1,120 @@
+{
+ "models": {
+  "first_ai_simple": {
+   "resellers": 1.78,
+   "ratio": 0.656,
+   "spend": 30444,
+   "auc": 0.822
+  },
+  "first_ai_boosted": {
+   "resellers": 2.01,
+   "ratio": 0.577,
+   "spend": 30471,
+   "auc": 0.799
+  },
+  "fair_ai_simple": {
+   "resellers": 1.73,
+   "ratio": 0.999,
+   "spend": 30446,
+   "auc": 0.823
+  },
+  "fair_ai_boosted": {
+   "resellers": 1.83,
+   "ratio": 1.004,
+   "spend": 30446,
+   "auc": 0.812
+  }
+ },
+ "planted": {
+  "strength": [
+   0,
+   0.25,
+   0.5,
+   0.75,
+   1
+  ],
+  "first_ai": [
+   {
+    "resellers": 1.6,
+    "ratio": 0.987,
+    "spend": 30790
+   },
+   {
+    "resellers": 1.67,
+    "ratio": 0.885,
+    "spend": 30604
+   },
+   {
+    "resellers": 1.66,
+    "ratio": 0.794,
+    "spend": 30458
+   },
+   {
+    "resellers": 1.67,
+    "ratio": 0.722,
+    "spend": 30677
+   },
+   {
+    "resellers": 1.73,
+    "ratio": 0.656,
+    "spend": 30671
+   }
+  ],
+  "fair_ai": [
+   {
+    "resellers": 1.78,
+    "ratio": 0.978,
+    "spend": 30890
+   },
+   {
+    "resellers": 1.76,
+    "ratio": 0.991,
+    "spend": 30643
+   },
+   {
+    "resellers": 1.76,
+    "ratio": 0.979,
+    "spend": 30491
+   },
+   {
+    "resellers": 1.72,
+    "ratio": 0.987,
+    "spend": 30759
+   },
+   {
+    "resellers": 1.74,
+    "ratio": 0.992,
+    "spend": 30676
+   }
+  ]
+ },
+ "real": {
+  "customers": 3345,
+  "overseas": 331,
+  "chosen": 334,
+  "returned_all": 0.573,
+  "returned_overseas": 0.586,
+  "returned_uk": 0.572,
+  "auc": {
+   "simple": 0.736,
+   "boosted": 0.729
+  },
+  "log_spend_spread": 1.22,
+  "rules": {
+   "spender": {
+    "ratio": 2.076,
+    "ratio_lo": 1.658,
+    "ratio_hi": 2.538,
+    "returned": 0.895,
+    "spend": 8947
+   },
+   "score": {
+    "ratio": 1.066,
+    "ratio_lo": 0.788,
+    "ratio_hi": 1.37,
+    "returned": 0.937,
+    "spend": 8166
+   }
+  }
+ }
+}
