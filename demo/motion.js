@@ -1,7 +1,7 @@
 // Movement tied to scrolling and the pointer. Nothing here changes a number, and it all stays still if the visitor prefers less motion.
 if (!calm) {
   const all = q => [...document.querySelectorAll(q)], clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t);
-  const hero = document.querySelector('.hero'), scenes = all('.scene'), bag = document.querySelector('.bag'), strip = document.querySelector('.strip'), walk = document.querySelector('.walk'), pans = all('.pan'), room = document.querySelector('.room');
+  const hero = document.querySelector('.hero'), scenes = all('.scene'), bag = document.querySelector('.bag'), pans = all('.pan'), medals = all('.plaque img');
   const LINES = [$('line').textContent, 'It scores every client on spend, loyalty, waiting time and how unlikely they are to resell.', 'Visitors should have the same chance as locals. A manager always makes the final decision.'];
   let opened = 0, tx = 0, ty = 0, px = 0, py = 0, queued = false, line = 0;
   // How far an element has travelled through the window: 0 as it enters at the bottom, 1 as it leaves at the top
@@ -17,9 +17,8 @@ if (!calm) {
       bag.style.setProperty('--by', ((1 - opened) * 60).toFixed(1) + 'vh'); bag.style.setProperty('--bz', (1 + t * .1).toFixed(4));
       const n = t < .3 ? 0 : t < .7 ? 1 : 2; if (n !== line) { line = n; const p = $('line'); p.textContent = LINES[n]; p.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'ease-out' }); }
     }
-    strip.style.setProperty('--x', (-through(walk) * (strip.scrollWidth - innerWidth * .9)).toFixed(1) + 'px');
     pans.forEach((p, i) => p.style.setProperty('--y', (-15 + 14 * (i % 2 ? 1 - through(p) : through(p))).toFixed(2) + '%'));
-    room.firstElementChild.style.setProperty('--z', (1 + .5 * through(room)).toFixed(4));
+    medals.forEach(m => { const v = ease(clamp((through(m) - .06) / .3)); m.style.setProperty('--r', (v * 50).toFixed(1) + '%'); m.style.setProperty('--z', (1.18 - .18 * v).toFixed(4)); }); // Each part's view of Paris opens like the first one
   };
   const ask4 = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
   addEventListener('scroll', ask4, { passive: true }); addEventListener('resize', ask4);
