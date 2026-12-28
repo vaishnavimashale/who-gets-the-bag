@@ -2,7 +2,7 @@
 
 **A boutique has 50 bags and 500 clients who want one. This project builds an AI that suggests who to offer them to, explains why, and tests whether the choice is fair.**
 
-![The demo site: a queue of people cut from 19th-century fashion prints waits beside one enormous black handbag with needlepoint roses, on a pink background](docs/demo.png)
+![The demo site: people cut from 19th-century fashion prints circle one enormous black handbag with needlepoint roses, on a pink background](docs/demo.png)
 
 Project for an MSc in AI for Business Transformation. Python, scikit-learn, JavaScript.
 

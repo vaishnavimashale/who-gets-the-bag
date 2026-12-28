@@ -5,10 +5,10 @@ if (!calm) {
   const watch = (els, fn, threshold = .25) => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target); } }), { threshold }); els.forEach(e => io.observe(e)); };
   const onChange = (el, fn) => new MutationObserver(fn).observe(el, { childList: true });
 
-  // The people beside each part's title hop into place, one after the other
+  // A figure hops into place like a paper puppet
   const HOP = [{ transform: 'translateX(var(--from)) rotate(0deg)' }, { transform: 'translateX(calc(var(--from)*.75)) translateY(-14px) rotate(5deg)' }, { transform: 'translateX(calc(var(--from)*.5)) rotate(-4deg)' }, { transform: 'translateX(calc(var(--from)*.25)) translateY(-10px) rotate(4deg)' }, { transform: 'none' }];
-  watch(all('.cast'), c => all('img', c).forEach((p, i) => play(p, HOP, 1300, i * 160, 'linear')), .15);
   // The example client's four scores are read out in turn
+  watch(all('.who > img'), p => play(p, [{ transform: 'perspective(1200px) rotateY(-360deg)' }, { transform: 'perspective(1200px) rotateY(0deg)' }], 1500), .5);
   watch([$('who')], d => all('div', d).forEach((e, i) => play(e.querySelector('i'), [{ transform: 'scaleX(0)' }, { transform: 'none' }], 900, i * 180)), .4);
   watch([$('cmp')], d => all('i', d).forEach((e, i) => play(e, [{ transform: 'scaleX(0)' }, { transform: 'none' }], 1000, i % 5 * 70)), .3);
 
@@ -24,7 +24,7 @@ if (!calm) {
 
   // Client card: the bars refill for each new client, and a decision stamps the old card and sends it to the log
   let client = $('card').querySelector('h3').textContent;
-  onChange($('card'), () => { const h = $('card').querySelector('h3'); if (h.textContent === client) return; client = h.textContent; const who = $('card').querySelector('.client'); if (who) play(who, HOP, 800, 250, 'linear'); all('.f i', $('card')).forEach((b, i) => play(b, [{ transform: 'scaleX(0)' }, { transform: 'none' }], 700, 80 + i * 90)); });
+  onChange($('card'), () => { const h = $('card').querySelector('h3'); if (h.textContent === client) return; client = h.textContent; const who = $('card').querySelector('.client'); if (who) play(who, HOP, 800, 250, 'linear'); play($('card'), [{ transform: 'perspective(1400px) rotateY(-360deg)' }, { transform: 'perspective(1400px) rotateY(0deg)' }], 1000, 0, 'cubic-bezier(.3,.6,.2,1)'); all('.f i', $('card')).forEach((b, i) => play(b, [{ transform: 'scaleX(0)' }, { transform: 'none' }], 700, 80 + i * 90)); });
   $('card').addEventListener('click', e => {
     if (e.target.id !== 'offer' && e.target.id !== 'pass') return;
     const card = $('card'), desk = card.parentNode, a = card.getBoundingClientRect(), b = desk.getBoundingClientRect(), g = card.cloneNode(true); all('.ghost').forEach(x => x.remove());
