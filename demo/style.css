@@ -25,15 +25,15 @@ nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:3px;b
 
 /* Buttons and sliding toggles */
 button,select,input{font:inherit;color:inherit}
-button{background:none;border:2px solid var(--ink);border-radius:99px;padding:9px 22px;min-height:48px;font-size:18px;font-weight:500;line-height:1.25;cursor:pointer;touch-action:manipulation;transition:background .2s,color .2s}
-button:hover{background:var(--ink);color:var(--paper)}button:disabled{opacity:.4;cursor:default;background:none;color:var(--ink)}
+button{background:none;border:2px solid var(--ink);border-radius:99px;padding:9px 22px;min-height:48px;font-size:18px;font-weight:500;line-height:1.25;touch-action:manipulation;transition:background .2s,color .2s}
+button:hover{background:var(--ink);color:var(--paper)}button:disabled{opacity:.4;background:none;color:var(--ink)}
 .go{background:var(--ink);color:#fff;border-color:var(--ink)}.go:hover{background:var(--ox);border-color:var(--ox);color:#fff}
 .seg{--h:52px;position:relative;display:inline-flex;max-width:100%;padding:5px;border:2px solid var(--ink);border-radius:32px}
 .seg::before{content:"";position:absolute;left:0;top:0;border-radius:99px;width:var(--tw,0);height:var(--th,0);transform:translate(var(--tx,0),var(--ty,0));background:var(--ink);opacity:var(--on,0)}
 .seg.ready::before{transition:transform .4s cubic-bezier(.3,1.25,.5,1),width .4s cubic-bezier(.3,1.25,.5,1),opacity .25s}
 .seg button{position:relative;flex:1 1 auto;border:0;padding:8px 24px;min-height:var(--h);font-size:19px;white-space:nowrap}.seg button:hover{background:none;color:var(--ox)}.seg [aria-pressed=true],.seg [aria-pressed=true]:hover{color:var(--paper)}
 .seglabel{font-weight:600;margin-bottom:8px}
-input[type=range]{width:100%;height:32px;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+input[type=range]{width:100%;height:32px;background:none;appearance:none;-webkit-appearance:none}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--ink)}input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--ink)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--ink);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--ink)}input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--ink)}
 input[type=number]{background:none;border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:6px 0;min-height:44px}
@@ -102,7 +102,7 @@ select{background:none;border:2px solid var(--ink);border-radius:99px;padding:0 
 #notes{padding-top:110px;padding-bottom:120px;scroll-margin-top:20px}#notes .h{font-size:clamp(48px,7vw,104px)}dl{display:grid;grid-template-columns:200px minmax(0,62ch);gap:16px 40px;margin-top:40px}
 #tour{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#2b0f17;color:#fff;padding:20px var(--pad);display:flex;gap:40px;align-items:center;justify-content:space-between;animation:up .4s cubic-bezier(.2,.7,.2,1)}@keyframes up{from{transform:translateY(100%)}}
 #tour p{font-size:21px;line-height:1.35;max-width:42em}#tour div{display:flex;gap:12px;align-items:center;white-space:nowrap}#tourn{margin-right:12px}#tour button{border-color:#fff;color:#fff}#tour button:hover:enabled{background:#fff;color:#2b0f17}#tour .main,#tour .main:hover:enabled{background:var(--yellow);border-color:var(--yellow);color:#2b0f17}#tour :focus-visible{outline-color:#fff}
-footer{background:var(--wine);color:#fff;padding:64px 0 72px}footer .wrap{display:grid;grid-template-columns:200px minmax(0,70ch);gap:40px;font-size:17px}footer .mark{font-size:44px;line-height:1}footer p+p{margin-top:12px}details{margin-top:14px}summary{cursor:pointer;padding:6px 0}details p{margin-top:10px}
+footer{background:var(--wine);color:#fff;padding:64px 0 72px}footer .wrap{display:grid;grid-template-columns:200px minmax(0,70ch);gap:40px;font-size:17px}footer .mark{font-size:44px;line-height:1}footer p+p{margin-top:12px}details{margin-top:14px}summary{padding:6px 0}details p{margin-top:10px}
 
 @media(max-width:1000px){.how{grid-template-columns:1fr;gap:96px}.desk{grid-template-columns:1fr 1fr;gap:44px 40px}#card{grid-column:1/-1;margin-top:140px}.alloc{grid-template-columns:1fr;gap:32px}.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px}.nums .bags{grid-column:1/-1}.nums button{justify-self:start}.nums b{font-size:56px}.split,.mixrow,.biz{gap:44px}.ask{grid-template-columns:170px 1fr;gap:36px}#answer{grid-column:1/-1}#cmp{gap:32px}}
 @media(max-width:900px) and (min-width:701px){#chosen li{font-size:13.5px}#ledger{font-size:13px}h1{font-size:min(15vw,11vh)}.intro{width:auto;right:var(--pad);top:3vh}.intro p{font-size:21px;min-height:4.14em}.bag{height:56%;right:0}.scene.floral .bag,.scene.tortoise .bag{height:52%}.queue img{height:24vh}}
@@ -118,3 +118,7 @@ footer{background:var(--wine);color:#fff;padding:64px 0 72px}footer .wrap{displa
 @media(max-height:560px) and (min-width:701px){.stage{min-height:0}.queue img{height:25vh}.intro{top:2vh}.intro p{font-size:17px;margin:1.4vh 0;min-height:0}h1{font-size:min(8vw,15vh)}.intro button{min-height:42px;padding:6px 18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.hero{height:auto}.stage{position:relative;top:0}}
 .bag{-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+/* The cursor is a small Eiffel Tower, and its tip is the exact point that clicks. It turns red over anything that can be pressed. */
+html,button:disabled{cursor:url(photos/cursor.png) 16 2,auto;cursor:-webkit-image-set(url(photos/cursor.png) 1x,url(photos/cursor-2x.png) 2x) 16 2,auto;cursor:image-set(url(photos/cursor.png) 1x,url(photos/cursor-2x.png) 2x) 16 2,auto}
+a,button:enabled,summary,select,label[for=bags],input[type=range],#mix.near{cursor:url(photos/cursor-red.png) 16 2,pointer;cursor:-webkit-image-set(url(photos/cursor-red.png) 1x,url(photos/cursor-red-2x.png) 2x) 16 2,pointer;cursor:image-set(url(photos/cursor-red.png) 1x,url(photos/cursor-red-2x.png) 2x) 16 2,pointer}
+input[type=number]{cursor:text}

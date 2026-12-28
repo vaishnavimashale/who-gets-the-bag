@@ -132,7 +132,7 @@ const drawMix = () => {
 };
 const mixText = i => { const m = MIX[i]; return `Spend ${m[0]}%, loyalty ${m[1]}%, waiting ${m[2]}%, low risk ${m[3]}%. On average ${m[S_RES].toFixed(1)} bags to resellers, ${euro(m[S_SPEND])} spent, ${m[S_WAIT].toFixed(1)} months waited.`; };
 const mixFrom = e => { const b = $('mix').getBoundingClientRect(); return $('mix').nearest(e.clientX - b.left, e.clientY - b.top); };
-$('mix').addEventListener('pointermove', e => { const i = mixFrom(e); $('mix').style.cursor = i < 0 ? '' : 'pointer'; if (i >= 0) $('mixsay').textContent = mixText(i); });
+$('mix').addEventListener('pointermove', e => { const i = mixFrom(e); $('mix').classList.toggle('near', i >= 0); if (i >= 0) $('mixsay').textContent = mixText(i); });
 $('mix').addEventListener('click', e => { const i = mixFrom(e); if (i < 0) return; picked = i; S.w = MIX[i].slice(0, 4); desk(); drawMix(); $('mixsay').innerHTML = `${mixText(i)} These weights are now on <a href="#desk">the desk</a>.`; });
 new ResizeObserver(drawMix).observe($('mix').parentNode);
 
