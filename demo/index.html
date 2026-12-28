@@ -27,7 +27,7 @@
 <section id="choose" class="wrap part" data-part><header><div class="plaque"><span>1</span><div><h2 class="h">Choose</h2><p>See who each rule would offer a bag to, then ask why any client was left out.</p></div><figure><img src="photos/cloth-floral.jpg" width="760" height="760" loading="lazy" alt="Close view of a vintage handbag"><figcaption>Printed floral, 1960s</figcaption></figure></div></header>
 <div id="allocation" class="sub"><h3 class="s">Compare five rules</h3>
 <p class="lead">Each rule picks 50 clients in a different way. Select one and watch the chosen client numbers leave the list.</p>
-<div id="rules" role="group" aria-label="Rule for choosing clients"></div>
+<div id="rules" class="seg" role="group" aria-label="Rule for choosing clients"></div>
 <p id="say"></p>
 <div class="alloc"><div class="nums"><label class="bags" for="bags"><span>Bags to offer</span><b id="nb"></b><input type="range" id="bags" min="10" max="150" step="5"></label><p><b id="n1"></b><span id="t1"></span></p><p><b id="n2"></b><span>visitors' chance of a bag, compared with locals'</span></p><p><b id="n3"></b><span>months waited, on average, by those chosen</span></p><button id="play">Play all five rules</button></div>
 <div class="lists"><h4>Offered a bag</h4><ol id="chosen"></ol><h4>The client list</h4><div id="ledger" role="img" aria-label="The numbers of all 500 clients. Chosen clients leave this list for the one above."></div>
@@ -36,13 +36,13 @@
 </div>
 <div id="ask" class="sub"><h3 class="s">Ask about a client</h3>
 <p class="lead">"Why wasn't I offered one?" Enter a client number to see how each rule treats that client, and what would change the answer.</p>
-<div class="ask"><div class="plate"><img id="plate" src="photos/plate-1.jpg" width="760" height="1180" alt="A hand-coloured Paris fashion plate from the 1830s or 1840s"></div><form id="askf" novalidate><label for="askn">Client number, 1 to 500</label><input type="number" id="askn" min="1" max="500" inputmode="numeric"><button>Look up</button><button type="button" id="near">Show a near miss</button></form><div id="answer" aria-live="polite"></div></div></div>
+<div class="ask"><div class="plate"><img id="plate" src="photos/plate-1.jpg" width="760" height="1180" alt="A hand-coloured Paris fashion plate from the 1830s or 1840s"></div><form id="askf" novalidate><label for="askn">Client number, 1 to 500</label><input type="number" id="askn" min="1" max="500" inputmode="numeric"><button class="go">Look up</button><button type="button" id="near">Show a near miss</button></form><div id="answer" aria-live="polite"></div></div></div>
 </section>
 
 <section id="decide" class="wrap part" data-part><header><div class="plaque"><span>2</span><div><h2 class="h">Decide</h2><p>Take the manager’s seat. The AI suggests an order, and you make each offer.</p></div><figure><img src="photos/cloth-brocade.jpg" width="760" height="760" loading="lazy" alt="Close view of a vintage handbag"><figcaption>Floral brocade, 1950s–1980s</figcaption></figure></div></header>
 <div id="desk" class="sub"><h3 class="s">The manager’s desk</h3>
 <p class="lead">Set what matters most, read the reason on the card, then offer the bag or pass. Every decision is kept below. The client’s home is left off the card on purpose.</p>
-<div class="desk"><div><h4>What matters most</h4><div id="weights"></div><div class="row" id="presets"><button id="reset">Fair AI weights</button><button id="tuned">Tuned AI weights</button></div><div id="check"></div></div>
+<div class="desk"><div><h4>What matters most</h4><div id="weights"></div><p class="seglabel" id="presetlabel">Start from</p><div class="seg" id="presets" role="group" aria-labelledby="presetlabel"><button id="reset">Fair AI</button><button id="tuned">Tuned AI</button></div><div id="check"></div></div>
 <div><h4>Next in line</h4><ol id="queue"></ol></div>
 <div id="card"></div></div>
 <div class="log"><h4>Decisions</h4><p id="none">None yet. Offer a bag, or pass on a client.</p><ul id="log"></ul><div class="row"><button id="undo">Undo last</button><button id="copy">Copy log</button><button id="clear">Clear log</button></div></div></div>
@@ -72,7 +72,7 @@
 
 <section id="pilot" class="sky"><div class="wrap"><h3 class="s">Would a pilot pay for itself?</h3>
 <p class="lead">These figures are examples, not research. Replace them with your own.</p>
-<div class="biz"><div><div class="row" id="scen"></div><div id="inputs"></div></div><div id="money" aria-live="polite"></div></div></div></section>
+<div class="biz"><div><p class="seglabel" id="scenlabel">Example</p><div class="seg" id="scen" role="group" aria-labelledby="scenlabel"></div><div id="inputs"></div></div><div id="money" aria-live="polite"></div></div></div></section>
 
 <section id="notes" class="wrap notes" data-part><h2 class="h">Notes</h2><dl>
 <dt>The score</dt><dd>Spend, years as a client, months waiting and low resale risk are each ranked from 0 to 100 against all 500 clients, then combined using the weights on the desk.</dd>
@@ -82,10 +82,10 @@
 <dt>The law</dt><dd>French shops <a href="https://www.inc-conso.fr/content/refus-de-vente-ou-de-prestation-de-services-aux-consommateurs-vos-droits-et-recours">can't refuse a consumer without a legitimate reason</a>, so this tool only suggests who is offered a scarce bag first. EU privacy rules also <a href="https://cnil.fr/fr/profilage-et-decision-entierement-automatisee">limit important decisions made only by an algorithm</a>. Real use would need a legal review.</dd>
 <dt>The example</dt><dd>The allocation above is run <span data-v="seed"></span>, the one closest to the 500-run averages.</dd></dl></section>
 </main>
-<div id="tour" role="region" aria-label="Guided tour" hidden><p id="tourtext" aria-live="polite"></p><div><span id="tourn"></span><button id="tourback">Back</button><button id="tournext">Next</button><button id="tourend">Close</button></div></div>
+<div id="tour" role="region" aria-label="Guided tour" hidden><p id="tourtext" aria-live="polite"></p><div><span id="tourn"></span><button id="tourback">Back</button><button id="tournext" class="main">Next</button><button id="tourend">Close</button></div></div>
 <footer><div class="wrap"><p class="mark">Orvane</p><div><p>Maison Orvane does not exist. This site was built with help from Claude, an AI assistant.</p>
 <p>The photographs and prints are real, and in the public domain (CC0). They do not show Orvane products, premises or clients.</p>
 <details><summary>Picture credits</summary><p>Handbags: <a href="https://nmaahc.si.edu/object/nmaahc_2007.3.1058">black with floral needlepoint</a>, <a href="https://nmaahc.si.edu/object/nmaahc_2007.3.1097">cream with floral fabric</a>, <a href="https://nmaahc.si.edu/object/nmaahc_2007.3.1088">brown with tortoiseshell print</a>, <a href="https://nmaahc.si.edu/object/nmaahc_2007.3.676">black floral brocade</a> and <a href="https://nmaahc.si.edu/object/nmaahc_2007.3.674">paisley print</a>. Collection of the Smithsonian National Museum of African American History and Culture, Gift of the Black Fashion Museum founded by Lois K. Alexander-Lane. Three are cut out from their studio backdrops, with shadows redrawn and a museum tag removed. The others are cropped.</p>
 <p>All other pictures: Cooper Hewitt, Smithsonian Design Museum, cropped. The page background is blank paper from a <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/128617">French print of 1792</a>. Fashion plates, 1830–1843: <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/170344">1</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/172119">2</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/131345">3</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/131337">4</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/131347">5</a>. <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/115758">Side chair, house of Hector Guimard, after 1909</a>: Gift of Madame Hector Guimard.</p></details></div></div></footer>
-<script src="data.js"></script><script src="app.js"></script><script src="motion.js"></script><script src="animate.js"></script><script src="tour.js"></script>
+<script src="data.js"></script><script src="app.js"></script><script src="toggles.js"></script><script src="motion.js"></script><script src="animate.js"></script><script src="tour.js"></script>
 </body></html>

@@ -82,6 +82,7 @@ const riskWord = c => c[P_TRUST] >= 60 ? 'lower than most' : c[P_TRUST] >= 30 ? 
 const desk = () => {
   const total = S.w.reduce((a, b) => a + b, 0), v = scores(S.w), done = new Set(S.log.map(d => d.i)), offered = S.log.filter(d => !d.why).map(d => d.i), left = BAGS - offered.length, line = total ? order(v).filter(i => !done.has(i)) : [];
   S.w.forEach((w, k) => { $('w' + k).value = w; $('v' + k).textContent = total ? Math.round(w / total * 100) + '%' : '0%'; });
+  [['reset', BASE], ['tuned', TUNED]].forEach(([b, w]) => $(b).setAttribute('aria-pressed', w.every((n, k) => n === S.w[k])));
   if (!line.slice(0, 8).includes(sel)) sel = line[0] ?? -1;
   const old = {}; $('queue').querySelectorAll('button').forEach(b => { old[b.dataset.i] = b.getBoundingClientRect().top; });
   $('queue').innerHTML = left > 0 ? line.slice(0, 8).map((i, k) => `<li><button data-i="${i}" aria-pressed="${i === sel}"><span>${k + 1}</span><span>Client ${id(i)}</span><span>${v[i].toFixed(1)}</span></button></li>`).join('') : '';
