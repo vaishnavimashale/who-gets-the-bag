@@ -117,3 +117,4 @@ footer{background:var(--wine);color:#fff;padding:64px 0 72px}footer .wrap{displa
 @media(max-width:360px){#rules button{font-size:15.5px}.intro p{font-size:16.5px}.bag{height:36%}.scene.floral .bag,.scene.tortoise .bag{height:33%}.queue img{height:17vh}}
 @media(max-height:560px) and (min-width:701px){.stage{min-height:0}.queue img{height:25vh}.intro{top:2vh}.intro p{font-size:17px;margin:1.4vh 0;min-height:0}h1{font-size:min(8vw,15vh)}.intro button{min-height:42px;padding:6px 18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.hero{height:auto}.stage{position:relative;top:0}}
+.bag{-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
