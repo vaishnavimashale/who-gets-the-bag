@@ -2,7 +2,7 @@
 
 **A boutique has 50 bags and 500 clients who want one. This project builds an AI that suggests who to offer them to, explains why, and tests whether the choice is fair.**
 
-![The demo site: a brown vintage handbag in front of an 18th-century print of Paris, with a short description and a button for the guided tour](docs/demo.png)
+![The demo site: a black vintage handbag with needlepoint roses on a deep red background, with a short description and a button for the guided tour](docs/demo.png)
 
 Project for an MSc in AI for Business Transformation. Python, scikit-learn, JavaScript.
 
@@ -90,9 +90,9 @@ Built with help from Claude, an AI assistant.
 
 The photographs and prints in `demo/photos` are in the public domain (CC0), from Smithsonian Open Access. They do not show Orvane products, premises or clients, because Orvane is fictional.
 
-- `bag-cut.webp`: [Brown faux alligator handbag, 1960s-1970s](https://nmaahc.si.edu/object/nmaahc_2007.3.1065). Collection of the Smithsonian National Museum of African American History and Culture, Gift of the Black Fashion Museum founded by Lois K. Alexander-Lane. The backdrop was removed and the ground shadow redrawn.
-- `tuileries.jpg`, `dauphine.jpg`, `samaritaine.jpg`: [Tuileries Palace](https://collection.cooperhewitt.org/view/objects/asitem/id/50570), [Place Dauphine](https://collection.cooperhewitt.org/view/objects/asitem/id/7391) and [the Samaritaine](https://collection.cooperhewitt.org/view/objects/asitem/id/7392), 18th century. Cooper Hewitt, Smithsonian Design Museum. Cropped.
-- `view-1.webp`, `view-2.webp`, `view-4.webp`, `view-5.webp`: [the Louvre](https://collection.cooperhewitt.org/view/objects/asitem/id/128599), [Porte Saint-Denis](https://collection.cooperhewitt.org/view/objects/asitem/id/128613), [Place Dauphine](https://collection.cooperhewitt.org/view/objects/asitem/id/128617) and [Palais Royal gardens](https://collection.cooperhewitt.org/view/objects/asitem/id/128619), from *Vues Pittoresques des Principaux Édifices de Paris*, 1792. Cooper Hewitt. Cropped.
-- `paper.jpg`: blank paper from the Place Dauphine sheet above, tinted and made to repeat.
+- `bag-*.webp`: [black handbag with floral needlepoint](https://nmaahc.si.edu/object/nmaahc_2007.3.1058), [cream handbag with floral fabric](https://nmaahc.si.edu/object/nmaahc_2007.3.1097) and [brown handbag with tortoiseshell print](https://nmaahc.si.edu/object/nmaahc_2007.3.1088). Backdrops removed, shadows redrawn, and a museum tag removed from the needlepoint bag.
+- `cloth-*.jpg`: close-ups of the needlepoint and floral bags above, a [floral brocade handbag](https://nmaahc.si.edu/object/nmaahc_2007.3.676) and a [paisley print handbag](https://nmaahc.si.edu/object/nmaahc_2007.3.674). Cropped.
+- All bags: Collection of the Smithsonian National Museum of African American History and Culture, Gift of the Black Fashion Museum founded by Lois K. Alexander-Lane.
+- `paper.jpg`: blank paper from a [French print of 1792](https://collection.cooperhewitt.org/view/objects/asitem/id/128617). Cooper Hewitt, Smithsonian Design Museum. Tinted and made to repeat.
 - `plate-1.jpg` to `plate-5.jpg`: French fashion plates, 1830-1843. Cooper Hewitt. Cropped. Plates [1](https://collection.cooperhewitt.org/view/objects/asitem/id/170344), [2](https://collection.cooperhewitt.org/view/objects/asitem/id/172119), [3](https://collection.cooperhewitt.org/view/objects/asitem/id/131345), [4](https://collection.cooperhewitt.org/view/objects/asitem/id/131337), [5](https://collection.cooperhewitt.org/view/objects/asitem/id/131347).
 - `chair.jpg`: [Side Chair, House of Hector Guimard, Paris, after 1909](https://collection.cooperhewitt.org/view/objects/asitem/id/115758). Cooper Hewitt, Smithsonian Design Museum, Gift of Madame Hector Guimard. Cropped.
