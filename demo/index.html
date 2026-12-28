@@ -1,28 +1,48 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Who gets the bag demo</title>
-<meta name="claude:search" content="A fair-allocation AI for a luxury boutique, shown as the website of a fictional Paris house, Maison Orvane, with real museum photographs of a vintage handbag and a 1910 Paris interior. Four rules decide which 50 of 500 invented clients are offered a bag. Includes a manager's desk with weights and reasons, a fairness test over 500 invented datasets and a business case calculator. Also a waitlist, clienteling or responsible AI demo.">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Marcellus&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A fair-allocation AI for a luxury boutique, shown as the website of a fictional Paris house, Maison Orvane. A real vintage handbag stands in front of moving 18th-century prints of Paris. Five rules decide which 50 of 500 invented clients are offered a bag. Includes a manager's desk with weights and reasons, a fairness test over 500 invented datasets and a business case calculator. Also a waitlist, clienteling or responsible AI demo.">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=GFS+Didot&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
-<header class="top"><a class="mark" href="#top">Orvane</a><nav><a href="#allocation">Allocation</a><a href="#desk">Desk</a><a href="#fairness">Fairness</a><a href="#cost">Cost</a></nav></header>
+<header class="top"><a class="mark" href="#top">Orvane</a><nav><a href="#guide">How it works</a><a href="#allocation">Try it</a><a href="#desk">Desk</a><a href="#fairness">Fairness</a><a href="#cost">Cost</a></nav></header>
 <main id="top">
-<section class="hero"><picture><source media="(max-width:899px)" srcset="photos/bag.jpg"><img src="photos/bag-wide.jpg" width="2620" height="1360" alt="A brown reptile-grain handbag with a brass clasp, photographed on grey"></picture>
-<div class="intro"><h1>Who gets the bag?</h1><p>Fifty are ready. Five hundred clients have asked.</p><a href="#allocation">See who is offered one</a></div></section>
+<section class="hero"><div class="stage">
+<img class="scene" src="photos/tuileries.jpg" width="2200" height="1389" alt="An 18th-century coloured print of Paris: the Tuileries Palace, the Pont Royal and people on the bank of the Seine">
+<img class="scene" src="photos/dauphine.jpg" width="2200" height="1353" alt="A print of the Place Dauphine with carriages, about 1750">
+<img class="scene" src="photos/samaritaine.jpg" width="2200" height="1368" alt="A print of the Samaritaine pump house by the Seine, about 1750">
+<div class="intro"><h1>Who gets the bag?</h1><p id="line">A boutique has 50 rare bags, and 500 clients want one. This AI suggests who to offer them to, explains why, and checks that the choice is fair.</p><div class="row"><button class="go" data-tour>Take the tour</button><a href="#guide">How it works</a></div></div>
+<img class="bag" src="photos/bag-cut.webp" width="1455" height="1146" alt="A brown reptile-grain handbag with a brass clasp"></div></section>
 
-<section id="allocation" class="wrap">
+<section id="guide" class="wrap"><h2 class="h">How it works</h2>
+<p class="lead">When a bag is scarce, somebody has to choose who is offered one. The simplest rule is to favour the biggest spenders, but some of them resell the bag for profit. This site tests whether an AI can choose better, using 500 invented clients.</p>
+<ol class="steps"><li><h3>It scores every client</h3><p>Four things count: how much they spend, how long they have been a client, how long they have waited, and how unlikely they are to resell.</p></li>
+<li><h3>It checks for fairness</h3><p>Clients who live elsewhere, called visitors here, should have the same chance as locals. The site measures whether they do.</p></li>
+<li><h3>A manager decides</h3><p>The AI only suggests an order and gives its reasons. A person makes every offer.</p></li></ol>
+<h2 class="h use">How to use this site</h2>
+<ul class="uses"><li><a href="#allocation">Choose a rule</a><span>See which 50 clients each rule picks, and how many are resellers.</span></li>
+<li><a href="#ask">Ask about a client</a><span>Type a number from 1 to 500 to see why that client was or wasn't chosen.</span></li>
+<li><a href="#desk">Be the manager</a><span>Change what matters most, then offer a bag or pass.</span></li>
+<li><a href="#fairness">See the fairness test</a><span>Find out how the first AI went wrong, and what fixed it.</span></li>
+<li><a href="#cost">Weigh the cost</a><span>Compare what each rule gains and gives up.</span></li></ul>
+<button class="go" data-tour>Take the tour</button></section>
+
+<section id="allocation" class="wrap"><h2 class="h">Choose a rule</h2>
+<p class="lead">Each rule picks 50 clients in a different way. Select one and watch the chosen client numbers leave the list.</p>
 <div id="rules" role="group" aria-label="Rule for choosing clients"></div>
 <p id="say"></p>
 <div class="alloc"><div class="nums"><label class="bags" for="bags"><span>Bags to offer</span><b id="nb"></b><input type="range" id="bags" min="10" max="150" step="5"></label><p><b id="n1"></b><span id="t1"></span></p><p><b id="n2"></b><span>visitors' chance of a bag, compared with locals'</span></p><p><b id="n3"></b><span>months waited, on average, by those chosen</span></p><button id="play">Play all five rules</button></div>
 <div class="lists"><h2>Offered a bag</h2><ol id="chosen"></ol><h2>The client list</h2><div id="ledger" role="img" aria-label="The numbers of all 500 clients. Chosen clients leave this list for the one above."></div>
-<p class="key"><span class="vis">Underlined</span> visitor <span class="res">Struck out</span> reseller</p></div></div>
+<p class="key"><span class="vis">Underlined</span> visitor, who lives elsewhere <span class="res">Struck out</span> reseller, who buys to sell on</p></div></div>
 <div id="tip" role="status" hidden></div>
 </section>
 
 <section id="ask" class="wrap"><h2 class="h">Ask about a client</h2>
 <p class="lead">"Why wasn't I offered one?" Enter a client number to see how each rule treats that client, and what would change the answer.</p>
-<div class="ask"><form id="askf" novalidate><label for="askn">Client number, 1 to 500</label><input type="number" id="askn" min="1" max="500" inputmode="numeric"><button>Look up</button><button type="button" id="near">Show a near miss</button></form><div id="answer" aria-live="polite"></div></div></section>
+<div class="ask"><div class="plate"><img id="plate" src="photos/plate-1.jpg" width="760" height="1180" alt="A hand-coloured Paris fashion plate from the 1830s or 1840s"></div><form id="askf" novalidate><label for="askn">Client number, 1 to 500</label><input type="number" id="askn" min="1" max="500" inputmode="numeric"><button>Look up</button><button type="button" id="near">Show a near miss</button></form><div id="answer" aria-live="polite"></div></div></section>
 
-<section class="views" aria-label="The bag in detail"><img src="photos/side.jpg" width="1100" height="1375" loading="lazy" alt="The bag seen from the side"><img src="photos/clasp.jpg" width="1100" height="1375" loading="lazy" alt="The ribbed brass clasp and stitched flap"><img src="photos/grain.jpg" width="1100" height="1375" loading="lazy" alt="Close view of the brown embossed grain"></section>
+<section class="walk" aria-label="Views of Paris, 1792"><div class="strip"><figure><img src="photos/view-1.webp" width="620" height="620" loading="lazy" alt=""><figcaption>The Louvre</figcaption></figure><figure><img src="photos/view-2.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Porte Saint-Denis</figcaption></figure><figure><img src="photos/view-3.webp" width="620" height="620" loading="lazy" alt=""><figcaption>The Tuileries</figcaption></figure><figure><img src="photos/view-4.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Place Dauphine</figcaption></figure><figure><img src="photos/view-5.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Palais Royal gardens</figcaption></figure><figure><img src="photos/view-6.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Palais du Luxembourg</figcaption></figure><figure><img src="photos/view-7.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Halle aux Draps</figcaption></figure><figure><img src="photos/view-8.webp" width="620" height="620" loading="lazy" alt=""><figcaption>The Luxembourg gardens</figcaption></figure><figure><img src="photos/view-9.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Palais Royal</figcaption></figure><figure><img src="photos/view-10.webp" width="620" height="620" loading="lazy" alt=""><figcaption>The Duc d’Orléans’ stables</figcaption></figure><figure><img src="photos/view-11.webp" width="620" height="620" loading="lazy" alt=""><figcaption>The house of M. Demonville</figcaption></figure></div></section>
+
+<section class="views" aria-label="The bag in detail"><div class="pan"><img src="photos/side.jpg" width="1100" height="1375" loading="lazy" alt="The bag seen from the side"></div><div class="pan"><img src="photos/clasp.jpg" width="1100" height="1375" loading="lazy" alt="The ribbed brass clasp and stitched flap"></div><div class="pan"><img src="photos/grain.jpg" width="1100" height="1375" loading="lazy" alt="Close view of the brown embossed grain"></div></section>
 
 <section id="desk" class="wrap"><h2 class="h">The manager's desk</h2>
 <p class="lead">The AI suggests an order and gives its reason. The manager decides, and each decision is kept. The client's home is left off the card on purpose.</p>
@@ -31,9 +51,9 @@
 <div id="card"></div></div>
 <div class="log"><h3>Decisions</h3><p id="none">None yet. Offer a bag, or pass on a client.</p><ul id="log"></ul><div class="row"><button id="undo">Undo last</button><button id="copy">Copy log</button><button id="clear">Clear log</button></div></div></section>
 
-<img class="room" src="photos/room.jpg" width="2200" height="1569" loading="lazy" alt="A panelled Paris dining room of about 1910, with a carved table, fringed lamp and blossom in a vase">
+<div class="room"><img src="photos/room.jpg" width="2200" height="1569" loading="lazy" alt="A panelled Paris dining room of about 1910, with a carved table, fringed lamp and blossom in a vase"></div>
 
-<section id="fairness" class="wrap split"><img src="photos/chair.jpg" width="1100" height="1573" loading="lazy" alt="A carved leather chair in front of a curtained door, Paris, early 1900s"><div>
+<section id="fairness" class="wrap split"><div class="pan tall"><img src="photos/chair.jpg" width="1100" height="1573" loading="lazy" alt="A carved leather chair in front of a curtained door, Paris, early 1900s"></div><div>
 <h2 class="h">The first AI turned visitors away</h2>
 <p>Nobody told it where clients live. Two things misled it, both planted here on purpose.</p>
 <p>In the invented sales records, staff wrongly suspect 18% of honest visitors of reselling, but only 3% of honest locals. And travellers contact more boutiques, so that number gives them away.</p>
@@ -51,7 +71,7 @@
 <section id="hiding" class="wrap split two"><div><h2 class="h">What if resellers learn to hide?</h2><p>Resellers adapt. Here, some of them start buying like honest clients, while the AI still relies on old records.</p><p>The more they hide, the more bags they get. Even when all of them hide, the fair AI gives them <span data-v="hideall"></span> of 50 bags, compared with <span data-v="hiderand"></span> under a random draw. A real house would need to retrain the AI and keep checking.</p></div>
 <figure><figcaption>Bags that go to resellers, out of 50</figcaption><div id="hide"></div><small>Averages over 500 invented datasets.</small></figure></section>
 
-<section class="grey"><div class="wrap"><h2 class="h">Would a pilot pay for itself?</h2>
+<section class="sky"><div class="wrap"><h2 class="h">Would a pilot pay for itself?</h2>
 <p class="lead">These figures are examples, not research. Replace them with your own.</p>
 <div class="biz"><div><div class="row" id="scen"></div><div id="inputs"></div></div><div id="money" aria-live="polite"></div></div></div></section>
 
@@ -63,7 +83,10 @@
 <dt>The law</dt><dd>French shops <a href="https://www.inc-conso.fr/content/refus-de-vente-ou-de-prestation-de-services-aux-consommateurs-vos-droits-et-recours">can't refuse a consumer without a legitimate reason</a>, so this tool only suggests who is offered a scarce bag first. EU privacy rules also <a href="https://cnil.fr/fr/profilage-et-decision-entierement-automatisee">limit important decisions made only by an algorithm</a>. Real use would need a legal review.</dd>
 <dt>The example</dt><dd>The allocation above is run <span data-v="seed"></span>, the one closest to the 500-run averages.</dd></dl></section>
 </main>
+<div id="tour" role="region" aria-label="Guided tour" hidden><p id="tourtext" aria-live="polite"></p><div><span id="tourn"></span><button id="tourback">Back</button><button id="tournext">Next</button><button id="tourend">Close</button></div></div>
 <footer><div class="wrap"><p class="mark">Orvane</p><div><p>Maison Orvane does not exist. This site was built with help from Claude, an AI assistant.</p>
-<p>The photographs are real, and in the public domain (CC0). They do not show Orvane products or premises. <a href="https://nmaahc.si.edu/object/nmaahc_2007.3.1065">Brown faux alligator handbag, 1960s–1970s</a>: Collection of the Smithsonian National Museum of African American History and Culture, Gift of the Black Fashion Museum founded by Lois K. Alexander-Lane. The grey backdrop was widened for this page. <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/115751">Dining room, Hôtel Guimard, Paris, about 1910</a> and <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/115758">side chair, house of Hector Guimard, Paris, after 1909</a>: Cooper Hewitt, Smithsonian Design Museum, Gift of Madame Hector Guimard.</p></div></div></footer>
-<script src="data.js"></script><script src="app.js"></script>
+<p>The photographs and prints are real, and in the public domain (CC0). They do not show Orvane products, premises or clients.</p>
+<details><summary>Picture credits</summary><p><a href="https://nmaahc.si.edu/object/nmaahc_2007.3.1065">Brown faux alligator handbag, 1960s–1970s</a>: Collection of the Smithsonian National Museum of African American History and Culture, Gift of the Black Fashion Museum founded by Lois K. Alexander-Lane. Cut out from its studio backdrop for the opening scene, with the ground shadow redrawn.</p>
+<p>All other pictures: Cooper Hewitt, Smithsonian Design Museum, cropped. Opening scene: <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/50570">Tuileries Palace and Pont Royal, about 1750–1800</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/7391">Place Dauphine, about 1750</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/7392">The Samaritaine, about 1750</a>. Round views from <i>Vues Pittoresques des Principaux Édifices de Paris</i>, 1792: <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/128599">1</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/128613">2</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/128607">3</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/128617">4</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/128619">5</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/128582">6</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/128606">7</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/128611">8</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/128583">9</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/128615">10</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/128624">11</a>. Fashion plates, 1830–1843: <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/170344">1</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/172119">2</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/131345">3</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/131337">4</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/131347">5</a>. <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/115751">Dining room, Hôtel Guimard, about 1910</a> and <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/115758">side chair, house of Hector Guimard, after 1909</a>: Gift of Madame Hector Guimard.</p></details></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script src="motion.js"></script><script src="tour.js"></script>
 </body></html>

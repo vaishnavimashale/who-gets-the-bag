@@ -2,7 +2,7 @@
 
 **A boutique has 50 bags and 500 clients who want one. This project builds an AI that suggests who to offer them to, explains why, and tests whether the choice is fair.**
 
-![The demo site: a brown vintage handbag with a brass clasp, under the name of the fictional house Orvane](docs/demo.png)
+![The demo site: a brown vintage handbag in front of an 18th-century print of Paris, with a short description and a button for the guided tour](docs/demo.png)
 
 Project for an MSc in AI for Business Transformation. Python, scikit-learn, JavaScript.
 
@@ -31,7 +31,7 @@ Averages over 500 invented datasets. The tuned AI is the fair AI with better wei
 
 ## Try the demo
 
-Download the repository and open `demo/index.html` in a browser. You can:
+Download the repository and open `demo/index.html` in a browser. Press **Take the tour** for a six-step guide. You can:
 
 - compare five rules, for 10 to 150 bags
 - look up a client and see what would change the answer
@@ -90,8 +90,11 @@ The written reasons come from fixed rules based on the score, not from a chatbot
 
 Built with help from Claude, an AI assistant.
 
-The photographs in `demo/photos` are in the public domain (CC0), from Smithsonian Open Access. They do not show Orvane products or premises, because Orvane is fictional.
+The photographs and prints in `demo/photos` are in the public domain (CC0), from Smithsonian Open Access. They do not show Orvane products, premises or clients, because Orvane is fictional.
 
-- `bag.jpg`, `bag-wide.jpg`, `side.jpg`, `clasp.jpg`, `grain.jpg`: [Brown faux alligator handbag, 1960s-1970s](https://nmaahc.si.edu/object/nmaahc_2007.3.1065). Collection of the Smithsonian National Museum of African American History and Culture, Gift of the Black Fashion Museum founded by Lois K. Alexander-Lane. Cropped, and the grey backdrop in `bag-wide.jpg` was widened.
+- `bag-cut.webp`, `side.jpg`, `clasp.jpg`, `grain.jpg`: [Brown faux alligator handbag, 1960s-1970s](https://nmaahc.si.edu/object/nmaahc_2007.3.1065). Collection of the Smithsonian National Museum of African American History and Culture, Gift of the Black Fashion Museum founded by Lois K. Alexander-Lane. Cropped. In `bag-cut.webp` the backdrop was removed and the ground shadow redrawn.
+- `tuileries.jpg`, `dauphine.jpg`, `samaritaine.jpg`: [Tuileries Palace](https://collection.cooperhewitt.org/view/objects/asitem/id/50570), [Place Dauphine](https://collection.cooperhewitt.org/view/objects/asitem/id/7391) and [the Samaritaine](https://collection.cooperhewitt.org/view/objects/asitem/id/7392), 18th century. Cooper Hewitt, Smithsonian Design Museum. Cropped.
+- `view-1.webp` to `view-11.webp`: *Vues Pittoresques des Principaux Édifices de Paris*, 1792. Cooper Hewitt. Cropped. Plates [1](https://collection.cooperhewitt.org/view/objects/asitem/id/128599), [2](https://collection.cooperhewitt.org/view/objects/asitem/id/128613), [3](https://collection.cooperhewitt.org/view/objects/asitem/id/128607), [4](https://collection.cooperhewitt.org/view/objects/asitem/id/128617), [5](https://collection.cooperhewitt.org/view/objects/asitem/id/128619), [6](https://collection.cooperhewitt.org/view/objects/asitem/id/128582), [7](https://collection.cooperhewitt.org/view/objects/asitem/id/128606), [8](https://collection.cooperhewitt.org/view/objects/asitem/id/128611), [9](https://collection.cooperhewitt.org/view/objects/asitem/id/128583), [10](https://collection.cooperhewitt.org/view/objects/asitem/id/128615), [11](https://collection.cooperhewitt.org/view/objects/asitem/id/128624).
+- `plate-1.jpg` to `plate-5.jpg`: French fashion plates, 1830-1843. Cooper Hewitt. Cropped. Plates [1](https://collection.cooperhewitt.org/view/objects/asitem/id/170344), [2](https://collection.cooperhewitt.org/view/objects/asitem/id/172119), [3](https://collection.cooperhewitt.org/view/objects/asitem/id/131345), [4](https://collection.cooperhewitt.org/view/objects/asitem/id/131337), [5](https://collection.cooperhewitt.org/view/objects/asitem/id/131347).
 - `room.jpg`: [Dining Room, Hôtel Guimard, Paris, ca. 1910](https://collection.cooperhewitt.org/view/objects/asitem/id/115751). Cooper Hewitt, Smithsonian Design Museum, Gift of Madame Hector Guimard. Cropped.
 - `chair.jpg`: [Side Chair, House of Hector Guimard, Paris, after 1909](https://collection.cooperhewitt.org/view/objects/asitem/id/115758). Cooper Hewitt, Smithsonian Design Museum, Gift of Madame Hector Guimard. Cropped.
