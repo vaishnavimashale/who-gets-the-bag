@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who gets the bag demo</title>
+<meta name="claude:search" content="A fair-allocation AI for a luxury boutique, shown as the website of a fictional Paris house, Maison Orvane, with real museum photographs of a vintage handbag and a 1910 Paris interior. Four rules decide which 50 of 500 invented clients are offered a bag. Includes a manager's desk with weights and reasons, a fairness test over 500 invented datasets and a business case calculator. Also a waitlist, clienteling or responsible AI demo.">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><a class="mark" href="#top">Orvane</a><nav><a href="#allocation">Allocation</a><a href="#desk">Desk</a><a href="#fairness">Fairness</a><a href="#cost">Cost</a></nav></header>
+<main id="top">
+<section class="hero"><picture><source media="(max-width:899px)" srcset="photos/bag.jpg"><img src="photos/bag-wide.jpg" width="2620" height="1360" alt="A brown reptile-grain handbag with a brass clasp, photographed on grey"></picture>
+<div class="intro"><h1>Who gets the bag?</h1><p>Fifty are ready. Five hundred clients have asked.</p><a href="#allocation">See who is offered one</a></div></section>
+
+<section id="allocation" class="wrap">
+<div id="rules" role="group" aria-label="Rule for choosing clients"></div>
+<p id="say"></p>
+<div class="alloc"><div class="nums"><label class="bags" for="bags"><span>Bags to offer</span><b id="nb"></b><input type="range" id="bags" min="10" max="150" step="5"></label><p><b id="n1"></b><span id="t1"></span></p><p><b id="n2"></b><span>visitors' chance of a bag, compared with locals'</span></p><p><b id="n3"></b><span>months waited, on average, by those chosen</span></p><button id="play">Play all five rules</button></div>
+<div class="lists"><h2>Offered a bag</h2><ol id="chosen"></ol><h2>The client list</h2><div id="ledger" role="img" aria-label="The numbers of all 500 clients. Chosen clients leave this list for the one above."></div>
+<p class="key"><span class="vis">Underlined</span> visitor <span class="res">Struck out</span> reseller</p></div></div>
+<div id="tip" role="status" hidden></div>
+</section>
+
+<section id="ask" class="wrap"><h2 class="h">Ask about a client</h2>
+<p class="lead">"Why wasn't I offered one?" Enter a client number to see how each rule treats that client, and what would change the answer.</p>
+<div class="ask"><form id="askf" novalidate><label for="askn">Client number, 1 to 500</label><input type="number" id="askn" min="1" max="500" inputmode="numeric"><button>Look up</button><button type="button" id="near">Show a near miss</button></form><div id="answer" aria-live="polite"></div></div></section>
+
+<section class="views" aria-label="The bag in detail"><img src="photos/side.jpg" width="1100" height="1375" loading="lazy" alt="The bag seen from the side"><img src="photos/clasp.jpg" width="1100" height="1375" loading="lazy" alt="The ribbed brass clasp and stitched flap"><img src="photos/grain.jpg" width="1100" height="1375" loading="lazy" alt="Close view of the brown embossed grain"></section>
+
+<section id="desk" class="wrap"><h2 class="h">The manager's desk</h2>
+<p class="lead">The AI suggests an order and gives its reason. The manager decides, and each decision is kept. The client's home is left off the card on purpose.</p>
+<div class="desk"><div><h3>What matters most</h3><div id="weights"></div><div class="row" id="presets"><button id="reset">Fair AI weights</button><button id="tuned">Tuned AI weights</button></div><div id="check"></div></div>
+<div><h3>Next in line</h3><ol id="queue"></ol></div>
+<div id="card"></div></div>
+<div class="log"><h3>Decisions</h3><p id="none">None yet. Offer a bag, or pass on a client.</p><ul id="log"></ul><div class="row"><button id="undo">Undo last</button><button id="copy">Copy log</button><button id="clear">Clear log</button></div></div></section>
+
+<img class="room" src="photos/room.jpg" width="2200" height="1569" loading="lazy" alt="A panelled Paris dining room of about 1910, with a carved table, fringed lamp and blossom in a vase">
+
+<section id="fairness" class="wrap split"><img src="photos/chair.jpg" width="1100" height="1573" loading="lazy" alt="A carved leather chair in front of a curtained door, Paris, early 1900s"><div>
+<h2 class="h">The first AI turned visitors away</h2>
+<p>Nobody told it where clients live. Two things misled it, both planted here on purpose.</p>
+<p>In the invented sales records, staff wrongly suspect 18% of honest visitors of reselling, but only 3% of honest locals. And travellers contact more boutiques, so that number gives them away.</p>
+<p>The fair AI learns only from confirmed resales and ignores the number of boutiques. In this study, ignoring the boutiques did most of the work.</p>
+<figure><figcaption>Visitors' chance of a bag, as a share of locals' chance</figcaption><div id="fair"></div><small>Dot: overall result across 500 invented datasets. Line: the middle 90% of single runs. At 100%, chances are equal.</small></figure>
+<p>One allocation proves little. With only 50 bags, even a random draw gives visitors less than 80% of the locals' chance in <span data-v="rnd80"></span> of runs, so the test was repeated 500 times.</p></div></section>
+
+<section id="cost" class="wrap"><h2 class="h">What each rule costs</h2>
+<p class="lead">The AI rules keep bags from resellers and reward patience, but their clients spend less than the biggest spenders: <span data-v="spendcut"></span> less under the fair AI, <span data-v="spendcut2"></span> under the tuned AI. The house has to decide whether that is worth it.</p>
+<div id="cmp"></div>
+<div class="mixrow"><div><h3>Every way to weigh the four factors</h3><p>Each dot is one mix of weights, tried on 200 practice datasets. Better mixes sit higher and further left. Select a dot to try it on the desk.</p>
+<p>The tuned AI was picked from these: the highest spend with no more resellers and no less loyalty than the fair AI, and an average wait of at least 16 months. It was then tested on the 500 datasets it had never seen. Its clients spend <span data-v="gain"></span> more than the fair AI's, for the same number of resellers. They have waited <span data-v="less"></span> months less.</p><p id="mixsay" aria-live="polite"></p></div><div id="mix"></div></div>
+<p class="lead">These averages come from 500 invented datasets, which assume that resellers spend more and are newer clients. Without those assumptions, the biggest spender rule gives <span data-v="fs"></span> bags to resellers, a random draw <span data-v="fr"></span> and the fair AI <span data-v="ff"></span>.</p></section>
+
+<section id="hiding" class="wrap split two"><div><h2 class="h">What if resellers learn to hide?</h2><p>Resellers adapt. Here, some of them start buying like honest clients, while the AI still relies on old records.</p><p>The more they hide, the more bags they get. Even when all of them hide, the fair AI gives them <span data-v="hideall"></span> of 50 bags, compared with <span data-v="hiderand"></span> under a random draw. A real house would need to retrain the AI and keep checking.</p></div>
+<figure><figcaption>Bags that go to resellers, out of 50</figcaption><div id="hide"></div><small>Averages over 500 invented datasets.</small></figure></section>
+
+<section class="grey"><div class="wrap"><h2 class="h">Would a pilot pay for itself?</h2>
+<p class="lead">These figures are examples, not research. Replace them with your own.</p>
+<div class="biz"><div><div class="row" id="scen"></div><div id="inputs"></div></div><div id="money" aria-live="polite"></div></div></div></section>
+
+<section class="wrap notes"><h2 class="h">Notes</h2><dl>
+<dt>The score</dt><dd>Spend, years as a client, months waiting and low resale risk are each ranked from 0 to 100 against all 500 clients, then combined using the weights on the desk.</dd>
+<dt>Resale risk</dt><dd>Estimated by logistic regression from 4,000 invented past sales, using repeat purchases and how often a client asks for the models that resell best. It ranks a reseller above an honest client <span data-v="auc"></span> of the time. It has never been tested on real people.</dd>
+<dt>The reasons</dt><dd>Written by fixed rules from the same score, not by a chatbot, so they always match the ranking.</dd>
+<dt>The limits</dt><dd>This is a simulation. It shows that the method works on this data, not that a real house is unfair or that sales would rise.</dd>
+<dt>The law</dt><dd>French shops <a href="https://www.inc-conso.fr/content/refus-de-vente-ou-de-prestation-de-services-aux-consommateurs-vos-droits-et-recours">can't refuse a consumer without a legitimate reason</a>, so this tool only suggests who is offered a scarce bag first. EU privacy rules also <a href="https://cnil.fr/fr/profilage-et-decision-entierement-automatisee">limit important decisions made only by an algorithm</a>. Real use would need a legal review.</dd>
+<dt>The example</dt><dd>The allocation above is run <span data-v="seed"></span>, the one closest to the 500-run averages.</dd></dl></section>
+</main>
+<footer><div class="wrap"><p class="mark">Orvane</p><div><p>Maison Orvane does not exist. This site was built with help from Claude, an AI assistant.</p>
+<p>The photographs are real, and in the public domain (CC0). They do not show Orvane products or premises. <a href="https://nmaahc.si.edu/object/nmaahc_2007.3.1065">Brown faux alligator handbag, 1960s–1970s</a>: Collection of the Smithsonian National Museum of African American History and Culture, Gift of the Black Fashion Museum founded by Lois K. Alexander-Lane. The grey backdrop was widened for this page. <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/115751">Dining room, Hôtel Guimard, Paris, about 1910</a> and <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/115758">side chair, house of Hector Guimard, Paris, after 1909</a>: Cooper Hewitt, Smithsonian Design Museum, Gift of Madame Hector Guimard.</p></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
