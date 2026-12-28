@@ -86,8 +86,6 @@ The written reasons come from fixed rules based on the score, not from a chatbot
 
 ## Credits
 
-Built with help from Claude, an AI assistant.
-
 The photographs and prints in `demo/photos` are in the public domain (CC0), from Smithsonian Open Access. They do not show Orvane products, premises or clients, because Orvane is fictional.
 
 - `bag-*.webp`: [black handbag with floral needlepoint](https://nmaahc.si.edu/object/nmaahc_2007.3.1058), [cream handbag with floral fabric](https://nmaahc.si.edu/object/nmaahc_2007.3.1097) and [brown handbag with tortoiseshell print](https://nmaahc.si.edu/object/nmaahc_2007.3.1088). Backdrops removed, shadows redrawn, and a museum tag removed from the needlepoint bag.
