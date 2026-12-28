@@ -2,7 +2,7 @@
 
 **A boutique has 50 bags and 500 clients who want one. This project builds an AI that suggests who to offer them to, explains why, and tests whether the choice is fair.**
 
-![The demo site: a black vintage handbag with needlepoint roses on a deep red background, with a short description and a button for the guided tour](docs/demo.png)
+![The demo site: a queue of people cut from 19th-century fashion prints waits beside one enormous black handbag with needlepoint roses, on a pink background](docs/demo.png)
 
 Project for an MSc in AI for Business Transformation. Python, scikit-learn, JavaScript.
 
@@ -91,8 +91,5 @@ Built with help from Claude, an AI assistant.
 The photographs and prints in `demo/photos` are in the public domain (CC0), from Smithsonian Open Access. They do not show Orvane products, premises or clients, because Orvane is fictional.
 
 - `bag-*.webp`: [black handbag with floral needlepoint](https://nmaahc.si.edu/object/nmaahc_2007.3.1058), [cream handbag with floral fabric](https://nmaahc.si.edu/object/nmaahc_2007.3.1097) and [brown handbag with tortoiseshell print](https://nmaahc.si.edu/object/nmaahc_2007.3.1088). Backdrops removed, shadows redrawn, and a museum tag removed from the needlepoint bag.
-- `cloth-*.jpg`: close-ups of the needlepoint and floral bags above, a [floral brocade handbag](https://nmaahc.si.edu/object/nmaahc_2007.3.676) and a [paisley print handbag](https://nmaahc.si.edu/object/nmaahc_2007.3.674). Cropped.
 - All bags: Collection of the Smithsonian National Museum of African American History and Culture, Gift of the Black Fashion Museum founded by Lois K. Alexander-Lane.
-- `paper.jpg`: blank paper from a [French print of 1792](https://collection.cooperhewitt.org/view/objects/asitem/id/128617). Cooper Hewitt, Smithsonian Design Museum. Tinted and made to repeat.
-- `plate-1.jpg` to `plate-5.jpg`: French fashion plates, 1830-1843. Cooper Hewitt. Cropped. Plates [1](https://collection.cooperhewitt.org/view/objects/asitem/id/170344), [2](https://collection.cooperhewitt.org/view/objects/asitem/id/172119), [3](https://collection.cooperhewitt.org/view/objects/asitem/id/131345), [4](https://collection.cooperhewitt.org/view/objects/asitem/id/131337), [5](https://collection.cooperhewitt.org/view/objects/asitem/id/131347).
-- `chair.jpg`: [Side Chair, House of Hector Guimard, Paris, after 1909](https://collection.cooperhewitt.org/view/objects/asitem/id/115758). Cooper Hewitt, Smithsonian Design Museum, Gift of Madame Hector Guimard. Cropped.
+- `figure-*.webp`: people cut out from fashion prints at Cooper Hewitt, Smithsonian Design Museum. Costume Parisien: [1807](https://collection.cooperhewitt.org/view/objects/asitem/id/168679), [1807](https://collection.cooperhewitt.org/view/objects/asitem/id/168655), [1815](https://collection.cooperhewitt.org/view/objects/asitem/id/168827), [1818](https://collection.cooperhewitt.org/view/objects/asitem/id/105362). Modes de Paris, 1830: [parasol](https://collection.cooperhewitt.org/view/objects/asitem/id/131337), [shawl](https://collection.cooperhewitt.org/view/objects/asitem/id/170344). Paris, 1851: [top hat and four women](https://collection.cooperhewitt.org/view/objects/asitem/id/131366). Europe, 19th century: [men in checked trousers](https://collection.cooperhewitt.org/view/objects/asitem/id/100183), [five women](https://collection.cooperhewitt.org/view/objects/asitem/id/100185).

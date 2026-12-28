@@ -1,30 +1,32 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Who gets the bag demo</title>
-<meta name="claude:search" content="A fair-allocation AI for a luxury boutique, shown as the website of a fictional Paris house, Maison Orvane. Three real vintage handbags open one after another as the visitor scrolls. Five rules decide which 50 of 500 invented clients are offered a bag. Includes a manager's desk with weights and reasons, a fairness test over 500 invented datasets and a business case calculator. Also a waitlist, clienteling or responsible AI demo.">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=GFS+Didot&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A fair-allocation AI for a luxury boutique, shown as the website of a fictional Paris house, Maison Orvane. A queue of people cut from real 19th-century fashion prints, most of them from Paris, waits for one enormous real handbag. Five rules decide which 50 of 500 invented clients are offered a bag. Includes a manager's desk with weights and reasons, a fairness test over 500 invented datasets and a business case calculator. Also a waitlist, clienteling or responsible AI demo.">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Rozha+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
-<header class="top"><a class="mark" href="#top">Orvane</a><nav aria-label="Parts of this site"><a href="#guide">How it works</a><a href="#choose"><i>1</i>Choose</a><a href="#decide"><i>2</i>Decide</a><a href="#test"><i>3</i>Test</a><a href="#cost-part"><i>4</i>Cost</a><a href="#notes">Notes</a></nav></header>
+<header class="top"><a class="mark" href="#top">Orvane</a><nav aria-label="Parts of this site"><a href="#guide">How it works</a><a href="#choose">Choose</a><a href="#decide">Decide</a><a href="#test">Test</a><a href="#cost-part">Cost</a><a href="#notes">Notes</a></nav></header>
 <main id="top">
 <section class="hero"><div class="stage">
 <div class="scene needlepoint"><img class="bag" src="photos/bag-needlepoint.webp" width="1534" height="1821" alt="A black vintage handbag with a needlepoint panel of roses and tulips"></div>
-<div class="scene floral"><img class="bag" src="photos/bag-floral.webp" width="1534" height="1613" alt="A cream 1960s handbag with a dark floral panel"></div>
 <div class="scene tortoise"><img class="bag" src="photos/bag-tortoise.webp" width="1534" height="1651" alt="A brown handbag with a tortoiseshell print and an arched handle"></div>
+<div class="scene floral"><img class="bag" src="photos/bag-floral.webp" width="1534" height="1613" alt="A cream 1960s handbag with a dark floral panel"></div>
+<div class="queue" role="img" aria-label="People cut from old fashion prints, waiting in line for the bag"><img src="photos/figure-shawls.webp" width="471" height="760" alt=""><img src="photos/figure-men.webp" width="458" height="760" alt=""><img src="photos/figure-emerald.webp" width="340" height="760" alt=""><img src="photos/figure-pair07.webp" width="508" height="760" alt=""><img src="photos/figure-blueman.webp" width="261" height="760" alt=""><img src="photos/figure-pearl.webp" width="453" height="760" alt=""><img src="photos/figure-stripes.webp" width="382" height="760" alt=""><img src="photos/figure-topper.webp" width="251" height="760" alt=""><img src="photos/figure-shawl30.webp" width="341" height="760" alt=""><img src="photos/figure-pair15.webp" width="450" height="760" alt=""><img src="photos/figure-lilac.webp" width="302" height="760" alt=""></div>
 <div class="intro"><h1>Who gets the bag?</h1><p id="line">A boutique has 50 rare bags, and 500 clients want one. This AI suggests who to offer them to, explains why, and checks that the choice is fair.</p><div class="row"><button class="go" data-tour>Take the tour</button><a href="#guide">How it works</a></div></div></div></section>
 
 <section id="guide" class="wrap" data-part><h2 class="h">How it works</h2>
-<p class="lead">When a bag is scarce, somebody has to choose who is offered one. The simplest rule is to favour the biggest spenders, but some of them resell the bag for profit. This site tests whether an AI can choose better, using 500 invented clients.</p>
-<ol class="steps"><li><h3>It scores every client</h3><p>Four things count: how much they spend, how long they have been a client, how long they have waited, and how unlikely they are to resell.</p></li>
-<li><h3>It checks for fairness</h3><p>Clients who live elsewhere, called visitors here, should have the same chance as locals. The site measures whether they do.</p></li>
-<li><h3>A manager decides</h3><p>The AI only suggests an order and gives its reasons. A person makes every offer.</p></li></ol>
+<div class="how"><div class="tell"><p class="lead">When a bag is scarce, somebody has to choose who is offered one. The simplest rule is to favour the biggest spenders, but some of them resell the bag for profit. This site tests whether an AI can choose better, using 500 invented clients.</p>
+<p><b>It scores every client.</b> Four things count, and you can see them on this one.</p>
+<p><b>It checks for fairness.</b> Clients who live elsewhere, called visitors here, should have the same chance as locals.</p>
+<p><b>A manager decides.</b> The AI only suggests an order and gives its reasons. A person makes every offer.</p></div>
+<div class="who"><img src="photos/figure-topper.webp" width="251" height="760" alt=""><div id="who"></div></div></div>
 <h2 class="h use">What is on this site</h2>
-<ol class="uses"><li><a href="#choose"><i>1</i>Choose</a><span>Compare five rules, and ask why a client was or wasn’t chosen.</span></li>
-<li><a href="#decide"><i>2</i>Decide</a><span>Be the manager: change what matters most, then offer a bag or pass.</span></li>
-<li><a href="#test"><i>3</i>Test</a><span>See how the first AI went wrong, what fixed it, and what could still break it.</span></li>
-<li><a href="#cost-part"><i>4</i>Cost</a><span>Compare what each rule gains and gives up, and whether a pilot would pay.</span></li></ol>
-<button class="go" data-tour>Take the tour</button></section>
+<ol class="uses"><li><a href="#choose">Choose</a><span>Compare five rules, and ask why a client was or wasn’t chosen.</span></li>
+<li><a href="#decide">Decide</a><span>Be the manager: change what matters most, then offer a bag or pass.</span></li>
+<li><a href="#test">Test</a><span>See how the first AI went wrong, what fixed it, and what could still break it.</span></li>
+<li><a href="#cost-part">Cost</a><span>Compare what each rule gains and gives up, and whether a pilot would pay.</span></li></ol>
+</section>
 
-<section id="choose" class="wrap part" data-part><header><div class="plaque"><span>1</span><div><h2 class="h">Choose</h2><p>See who each rule would offer a bag to, then ask why any client was left out.</p></div><figure><img src="photos/cloth-floral.jpg" width="760" height="760" loading="lazy" alt="Close view of a vintage handbag"><figcaption>Printed floral, 1960s</figcaption></figure></div></header>
+<section id="choose" class="wrap part" data-part><header><h2 class="h">Choose</h2><p>See who each rule would offer a bag to, then ask why any client was left out.</p><div class="cast" aria-hidden="true"><img src="photos/figure-shawl30.webp" width="341" height="760" alt=""><img src="photos/figure-blueman.webp" width="261" height="760" alt=""></div></header>
 <div id="allocation" class="sub"><h3 class="s">Compare five rules</h3>
 <p class="lead">Each rule picks 50 clients in a different way. Select one and watch the chosen client numbers leave the list.</p>
 <div id="rules" class="seg" role="group" aria-label="Rule for choosing clients"></div>
@@ -36,10 +38,10 @@
 </div>
 <div id="ask" class="sub"><h3 class="s">Ask about a client</h3>
 <p class="lead">"Why wasn't I offered one?" Enter a client number to see how each rule treats that client, and what would change the answer.</p>
-<div class="ask"><div class="plate"><img id="plate" src="photos/plate-1.jpg" width="760" height="1180" alt="A hand-coloured Paris fashion plate from the 1830s or 1840s"></div><form id="askf" novalidate><label for="askn">Client number, 1 to 500</label><input type="number" id="askn" min="1" max="500" inputmode="numeric"><button class="go">Look up</button><button type="button" id="near">Show a near miss</button></form><div id="answer" aria-live="polite"></div></div></div>
+<div class="ask"><div class="plate"><img id="plate" src="photos/figure-topper.webp" width="251" height="760" alt="A figure cut from an old fashion print"></div><form id="askf" novalidate><label for="askn">Client number, 1 to 500</label><input type="number" id="askn" min="1" max="500" inputmode="numeric"><button class="go">Look up</button><button type="button" id="near">Show a near miss</button></form><div id="answer" aria-live="polite"></div></div></div>
 </section>
 
-<section id="decide" class="wrap part" data-part><header><div class="plaque"><span>2</span><div><h2 class="h">Decide</h2><p>Take the manager’s seat. The AI suggests an order, and you make each offer.</p></div><figure><img src="photos/cloth-brocade.jpg" width="760" height="760" loading="lazy" alt="Close view of a vintage handbag"><figcaption>Floral brocade, 1950s–1980s</figcaption></figure></div></header>
+<section id="decide" class="wrap part" data-part><header><h2 class="h">Decide</h2><p>Take the manager’s seat. The AI suggests an order, and you make each offer.</p></header>
 <div id="desk" class="sub"><h3 class="s">The manager’s desk</h3>
 <p class="lead">Set what matters most, read the reason on the card, then offer the bag or pass. Every decision is kept below. The client’s home is left off the card on purpose.</p>
 <div class="desk"><div><h4>What matters most</h4><div id="weights"></div><p class="seglabel" id="presetlabel">Start from</p><div class="seg" id="presets" role="group" aria-labelledby="presetlabel"><button id="reset">Fair AI</button><button id="tuned">Tuned AI</button></div><div id="check"></div></div>
@@ -48,19 +50,18 @@
 <div class="log"><h4>Decisions</h4><p id="none">None yet. Offer a bag, or pass on a client.</p><ul id="log"></ul><div class="row"><button id="undo">Undo last</button><button id="copy">Copy log</button><button id="clear">Clear log</button></div></div></div>
 </section>
 
-<section id="test" class="wrap part" data-part><header><div class="plaque"><span>3</span><div><h2 class="h">Test</h2><p>Check whether the choice is fair, and whether it still works when resellers adapt.</p></div><figure><img src="photos/cloth-needlepoint.jpg" width="760" height="760" loading="lazy" alt="Close view of a vintage handbag"><figcaption>Needlepoint, mid-20th century</figcaption></figure></div></header>
-<div id="fairness" class="sub split"><div class="pan tall"><img src="photos/chair.jpg" width="1100" height="1573" loading="lazy" alt="A carved leather chair in front of a curtained door, Paris, early 1900s"></div><div>
+<section id="test" class="wrap part" data-part><header><h2 class="h">Test</h2><p>Check whether the choice is fair, and whether it still works when resellers adapt.</p><div class="cast" aria-hidden="true"><img src="photos/figure-stripes.webp" width="382" height="760" alt=""><img src="photos/figure-pair07.webp" width="508" height="760" alt=""></div></header>
+<div id="fairness" class="sub split"><div>
 <h3 class="s">The first AI turned visitors away</h3>
 <p>Nobody told it where clients live. Two things misled it, both planted here on purpose.</p>
 <p>In the invented sales records, staff wrongly suspect 18% of honest visitors of reselling, but only 3% of honest locals. And travellers contact more boutiques, so that number gives them away.</p>
 <p>The fair AI learns only from confirmed resales and ignores the number of boutiques. In this study, ignoring the boutiques did most of the work.</p>
-<figure><figcaption>Visitors' chance of a bag, as a share of locals' chance</figcaption><div id="fair"></div><small>Dot: overall result across 500 invented datasets. Line: the middle 90% of single runs. At 100%, chances are equal.</small></figure>
-<p>One allocation proves little. With only 50 bags, even a random draw gives visitors less than 80% of the locals' chance in <span data-v="rnd80"></span> of runs, so the test was repeated 500 times.</p></div></div>
+</div><figure><figcaption>Visitors' chance of a bag, as a share of locals' chance</figcaption><div id="fair"></div><small>Dot: overall result across 500 invented datasets. Line: the middle 90% of single runs. At 100%, chances are equal.</small><p>One allocation proves little. With only 50 bags, even a random draw gives visitors less than 80% of the locals' chance in <span data-v="rnd80"></span> of runs, so the test was repeated 500 times.</p></figure></div>
 <div id="hiding" class="sub split two"><div><h3 class="s">What if resellers learn to hide?</h3><p>Resellers adapt. Here, some of them start buying like honest clients, while the AI still relies on old records.</p><p>The more they hide, the more bags they get. Even when all of them hide, the fair AI gives them <span data-v="hideall"></span> of 50 bags, compared with <span data-v="hiderand"></span> under a random draw. A real house would need to retrain the AI and keep checking.</p></div>
 <figure><figcaption>Bags that go to resellers, out of 50</figcaption><div id="hide"></div><small>Averages over 500 invented datasets.</small></figure></div>
 </section>
 
-<section id="cost-part" class="wrap part" data-part><header><div class="plaque"><span>4</span><div><h2 class="h">Cost</h2><p>Weigh what the house gives up against what it gains.</p></div><figure><img src="photos/cloth-paisley.jpg" width="760" height="760" loading="lazy" alt="Close view of a vintage handbag"><figcaption>Paisley print, 1960s–1970s</figcaption></figure></div></header>
+<section id="cost-part" class="wrap part" data-part><header><h2 class="h">Cost</h2><p>Weigh what the house gives up against what it gains.</p><div class="cast" aria-hidden="true"><img src="photos/figure-men.webp" width="458" height="760" alt=""></div></header>
 <div id="cost" class="sub"><h3 class="s">What each rule costs</h3>
 <p class="lead">The AI rules keep bags from resellers and reward patience, but their clients spend less than the biggest spenders: <span data-v="spendcut"></span> less under the fair AI, <span data-v="spendcut2"></span> under the tuned AI. The house has to decide whether that is worth it.</p>
 <div id="cmp"></div>
@@ -85,7 +86,7 @@
 <div id="tour" role="region" aria-label="Guided tour" hidden><p id="tourtext" aria-live="polite"></p><div><span id="tourn"></span><button id="tourback">Back</button><button id="tournext" class="main">Next</button><button id="tourend">Close</button></div></div>
 <footer><div class="wrap"><p class="mark">Orvane</p><div><p>Maison Orvane does not exist. This site was built with help from Claude, an AI assistant.</p>
 <p>The photographs and prints are real, and in the public domain (CC0). They do not show Orvane products, premises or clients.</p>
-<details><summary>Picture credits</summary><p>Handbags: <a href="https://nmaahc.si.edu/object/nmaahc_2007.3.1058">black with floral needlepoint</a>, <a href="https://nmaahc.si.edu/object/nmaahc_2007.3.1097">cream with floral fabric</a>, <a href="https://nmaahc.si.edu/object/nmaahc_2007.3.1088">brown with tortoiseshell print</a>, <a href="https://nmaahc.si.edu/object/nmaahc_2007.3.676">black floral brocade</a> and <a href="https://nmaahc.si.edu/object/nmaahc_2007.3.674">paisley print</a>. Collection of the Smithsonian National Museum of African American History and Culture, Gift of the Black Fashion Museum founded by Lois K. Alexander-Lane. Three are cut out from their studio backdrops, with shadows redrawn and a museum tag removed. The others are cropped.</p>
-<p>All other pictures: Cooper Hewitt, Smithsonian Design Museum, cropped. The page background is blank paper from a <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/128617">French print of 1792</a>. Fashion plates, 1830–1843: <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/170344">1</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/172119">2</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/131345">3</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/131337">4</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/131347">5</a>. <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/115758">Side chair, house of Hector Guimard, after 1909</a>: Gift of Madame Hector Guimard.</p></details></div></div></footer>
+<details><summary>Picture credits</summary><p>Handbags: <a href="https://nmaahc.si.edu/object/nmaahc_2007.3.1058">black with floral needlepoint</a>, <a href="https://nmaahc.si.edu/object/nmaahc_2007.3.1088">brown with tortoiseshell print</a> and <a href="https://nmaahc.si.edu/object/nmaahc_2007.3.1097">cream with floral fabric</a>. Collection of the Smithsonian National Museum of African American History and Culture, Gift of the Black Fashion Museum founded by Lois K. Alexander-Lane. Cut out from their studio backdrops, with shadows redrawn and a museum tag removed.</p>
+<p>People: cut out from fashion prints at Cooper Hewitt, Smithsonian Design Museum. Costume Parisien, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/168679">1807</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/168655">1807</a>, <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/168827">1815</a> and <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/105362">1818</a>. Modes de Paris, 1830: <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/131337">parasol</a> and <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/170344">shawl</a>. Paris, 1851: <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/131366">top hat and four women</a>. Two plates are catalogued only as Europe, 19th century: <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/100183">men in checked trousers</a> and <a href="https://collection.cooperhewitt.org/view/objects/asitem/id/100185">five women</a>. They are decoration, not portraits of clients.</p></details></div></div></footer>
 <script src="data.js"></script><script src="app.js"></script><script src="toggles.js"></script><script src="motion.js"></script><script src="animate.js"></script><script src="tour.js"></script>
 </body></html>

@@ -10,9 +10,9 @@
     [4, '#cost', () => 'Fairness has a price. Shorter bars for resellers are better, but the AI’s clients also spend less. The house has to choose.']];
   let at = 0;
   const show = n => {
-    at = n; const [part, where, say] = STOPS[n];
+    at = n; const [, where, say] = STOPS[n];
     document.querySelector(where).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
-    $('tour').hidden = false; $('tourtext').textContent = say(); $('tourn').textContent = `Part ${part}, step ${n + 1} of ${STOPS.length}`;
+    $('tour').hidden = false; $('tourtext').textContent = say(); $('tourn').textContent = `Step ${n + 1} of ${STOPS.length}`;
     $('tourback').disabled = n === 0; $('tournext').textContent = n === STOPS.length - 1 ? 'Finish' : 'Next';
   };
   const end = () => { $('tour').hidden = true; };
