@@ -31,14 +31,12 @@ Averages over 500 invented datasets. The tuned AI is the fair AI with better wei
 
 ## Try the demo
 
-Download the repository and open `demo/index.html` in a browser. Press **Take the tour** for a six-step guide. You can:
+Download the repository and open `demo/index.html` in a browser. Press **Take the tour** for a six-step guide. The site has four parts:
 
-- compare five rules, for 10 to 150 bags
-- look up a client and see what would change the answer
-- act as the manager, with a ranked queue, written reasons and a decision log
-- try any of 1,771 weight mixes
-- see what happens when resellers learn to hide
-- estimate whether a pilot would pay for itself
+1. **Choose:** compare five rules for 10 to 150 bags, and look up any client to see what would change the answer.
+2. **Decide:** act as the manager, with a ranked queue, written reasons and a decision log.
+3. **Test:** see how the first AI treated visitors unfairly, what fixed it, and what happens when resellers learn to hide.
+4. **Cost:** compare what each rule gives up, try any of 1,771 weight mixes, and estimate whether a pilot would pay for itself.
 
 ## Run the study
 

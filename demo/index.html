@@ -4,7 +4,7 @@
 <meta name="claude:search" content="A fair-allocation AI for a luxury boutique, shown as the website of a fictional Paris house, Maison Orvane. A real vintage handbag stands in front of moving 18th-century prints of Paris. Five rules decide which 50 of 500 invented clients are offered a bag. Includes a manager's desk with weights and reasons, a fairness test over 500 invented datasets and a business case calculator. Also a waitlist, clienteling or responsible AI demo.">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=GFS+Didot&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
-<header class="top"><a class="mark" href="#top">Orvane</a><nav><a href="#guide">How it works</a><a href="#allocation">Try it</a><a href="#desk">Desk</a><a href="#fairness">Fairness</a><a href="#cost">Cost</a></nav></header>
+<header class="top"><a class="mark" href="#top">Orvane</a><nav aria-label="Parts of this site"><a href="#guide">How it works</a><a href="#choose"><i>1</i>Choose</a><a href="#decide"><i>2</i>Decide</a><a href="#test"><i>3</i>Test</a><a href="#cost-part"><i>4</i>Cost</a><a href="#notes">Notes</a></nav></header>
 <main id="top">
 <section class="hero"><div class="stage">
 <img class="scene" src="photos/tuileries.jpg" width="2200" height="1389" alt="An 18th-century coloured print of Paris: the Tuileries Palace, the Pont Royal and people on the bank of the Seine">
@@ -13,69 +13,75 @@
 <div class="intro"><h1>Who gets the bag?</h1><p id="line">A boutique has 50 rare bags, and 500 clients want one. This AI suggests who to offer them to, explains why, and checks that the choice is fair.</p><div class="row"><button class="go" data-tour>Take the tour</button><a href="#guide">How it works</a></div></div>
 <img class="bag" src="photos/bag-cut.webp" width="1455" height="1146" alt="A brown reptile-grain handbag with a brass clasp"></div></section>
 
-<section id="guide" class="wrap"><h2 class="h">How it works</h2>
+<section id="guide" class="wrap" data-part><h2 class="h">How it works</h2>
 <p class="lead">When a bag is scarce, somebody has to choose who is offered one. The simplest rule is to favour the biggest spenders, but some of them resell the bag for profit. This site tests whether an AI can choose better, using 500 invented clients.</p>
 <ol class="steps"><li><h3>It scores every client</h3><p>Four things count: how much they spend, how long they have been a client, how long they have waited, and how unlikely they are to resell.</p></li>
 <li><h3>It checks for fairness</h3><p>Clients who live elsewhere, called visitors here, should have the same chance as locals. The site measures whether they do.</p></li>
 <li><h3>A manager decides</h3><p>The AI only suggests an order and gives its reasons. A person makes every offer.</p></li></ol>
-<h2 class="h use">How to use this site</h2>
-<ul class="uses"><li><a href="#allocation">Choose a rule</a><span>See which 50 clients each rule picks, and how many are resellers.</span></li>
-<li><a href="#ask">Ask about a client</a><span>Type a number from 1 to 500 to see why that client was or wasn't chosen.</span></li>
-<li><a href="#desk">Be the manager</a><span>Change what matters most, then offer a bag or pass.</span></li>
-<li><a href="#fairness">See the fairness test</a><span>Find out how the first AI went wrong, and what fixed it.</span></li>
-<li><a href="#cost">Weigh the cost</a><span>Compare what each rule gains and gives up.</span></li></ul>
+<h2 class="h use">What is on this site</h2>
+<ol class="uses"><li><a href="#choose"><i>1</i>Choose</a><span>Compare five rules, and ask why a client was or wasn’t chosen.</span></li>
+<li><a href="#decide"><i>2</i>Decide</a><span>Be the manager: change what matters most, then offer a bag or pass.</span></li>
+<li><a href="#test"><i>3</i>Test</a><span>See how the first AI went wrong, what fixed it, and what could still break it.</span></li>
+<li><a href="#cost-part"><i>4</i>Cost</a><span>Compare what each rule gains and gives up, and whether a pilot would pay.</span></li></ol>
 <button class="go" data-tour>Take the tour</button></section>
 
-<section id="allocation" class="wrap"><h2 class="h">Choose a rule</h2>
+<section id="choose" class="wrap part" data-part><header><span>1</span><div><h2 class="h">Choose</h2><p>See who each rule would offer a bag to, then ask why any client was left out.</p></div></header>
+<div id="allocation" class="sub"><h3 class="s">Compare five rules</h3>
 <p class="lead">Each rule picks 50 clients in a different way. Select one and watch the chosen client numbers leave the list.</p>
 <div id="rules" role="group" aria-label="Rule for choosing clients"></div>
 <p id="say"></p>
 <div class="alloc"><div class="nums"><label class="bags" for="bags"><span>Bags to offer</span><b id="nb"></b><input type="range" id="bags" min="10" max="150" step="5"></label><p><b id="n1"></b><span id="t1"></span></p><p><b id="n2"></b><span>visitors' chance of a bag, compared with locals'</span></p><p><b id="n3"></b><span>months waited, on average, by those chosen</span></p><button id="play">Play all five rules</button></div>
-<div class="lists"><h2>Offered a bag</h2><ol id="chosen"></ol><h2>The client list</h2><div id="ledger" role="img" aria-label="The numbers of all 500 clients. Chosen clients leave this list for the one above."></div>
-<p class="key"><span class="vis">Underlined</span> visitor, who lives elsewhere <span class="res">Struck out</span> reseller, who buys to sell on</p></div></div>
+<div class="lists"><h4>Offered a bag</h4><ol id="chosen"></ol><h4>The client list</h4><div id="ledger" role="img" aria-label="The numbers of all 500 clients. Chosen clients leave this list for the one above."></div>
+<p class="key"><span><b class="vis">Underlined</b> visitor, who lives elsewhere</span><span><b class="res">Struck out</b> reseller, who buys to sell on</span></p></div></div>
 <div id="tip" role="status" hidden></div>
-</section>
-
-<section id="ask" class="wrap"><h2 class="h">Ask about a client</h2>
+</div>
+<div id="ask" class="sub"><h3 class="s">Ask about a client</h3>
 <p class="lead">"Why wasn't I offered one?" Enter a client number to see how each rule treats that client, and what would change the answer.</p>
-<div class="ask"><div class="plate"><img id="plate" src="photos/plate-1.jpg" width="760" height="1180" alt="A hand-coloured Paris fashion plate from the 1830s or 1840s"></div><form id="askf" novalidate><label for="askn">Client number, 1 to 500</label><input type="number" id="askn" min="1" max="500" inputmode="numeric"><button>Look up</button><button type="button" id="near">Show a near miss</button></form><div id="answer" aria-live="polite"></div></div></section>
-
-<section class="walk" aria-label="Views of Paris, 1792"><div class="strip"><figure><img src="photos/view-1.webp" width="620" height="620" loading="lazy" alt=""><figcaption>The Louvre</figcaption></figure><figure><img src="photos/view-2.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Porte Saint-Denis</figcaption></figure><figure><img src="photos/view-3.webp" width="620" height="620" loading="lazy" alt=""><figcaption>The Tuileries</figcaption></figure><figure><img src="photos/view-4.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Place Dauphine</figcaption></figure><figure><img src="photos/view-5.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Palais Royal gardens</figcaption></figure><figure><img src="photos/view-6.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Palais du Luxembourg</figcaption></figure><figure><img src="photos/view-7.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Halle aux Draps</figcaption></figure><figure><img src="photos/view-8.webp" width="620" height="620" loading="lazy" alt=""><figcaption>The Luxembourg gardens</figcaption></figure><figure><img src="photos/view-9.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Palais Royal</figcaption></figure><figure><img src="photos/view-10.webp" width="620" height="620" loading="lazy" alt=""><figcaption>The Duc d’Orléans’ stables</figcaption></figure><figure><img src="photos/view-11.webp" width="620" height="620" loading="lazy" alt=""><figcaption>The house of M. Demonville</figcaption></figure></div></section>
+<div class="ask"><div class="plate"><img id="plate" src="photos/plate-1.jpg" width="760" height="1180" alt="A hand-coloured Paris fashion plate from the 1830s or 1840s"></div><form id="askf" novalidate><label for="askn">Client number, 1 to 500</label><input type="number" id="askn" min="1" max="500" inputmode="numeric"><button>Look up</button><button type="button" id="near">Show a near miss</button></form><div id="answer" aria-live="polite"></div></div></div>
+</section>
 
 <section class="views" aria-label="The bag in detail"><div class="pan"><img src="photos/side.jpg" width="1100" height="1375" loading="lazy" alt="The bag seen from the side"></div><div class="pan"><img src="photos/clasp.jpg" width="1100" height="1375" loading="lazy" alt="The ribbed brass clasp and stitched flap"></div><div class="pan"><img src="photos/grain.jpg" width="1100" height="1375" loading="lazy" alt="Close view of the brown embossed grain"></div></section>
 
-<section id="desk" class="wrap"><h2 class="h">The manager's desk</h2>
-<p class="lead">The AI suggests an order and gives its reason. The manager decides, and each decision is kept. The client's home is left off the card on purpose.</p>
-<div class="desk"><div><h3>What matters most</h3><div id="weights"></div><div class="row" id="presets"><button id="reset">Fair AI weights</button><button id="tuned">Tuned AI weights</button></div><div id="check"></div></div>
-<div><h3>Next in line</h3><ol id="queue"></ol></div>
+<section id="decide" class="wrap part" data-part><header><span>2</span><div><h2 class="h">Decide</h2><p>Take the manager’s seat. The AI suggests an order, and you make each offer.</p></div></header>
+<div id="desk" class="sub"><h3 class="s">The manager’s desk</h3>
+<p class="lead">Set what matters most, read the reason on the card, then offer the bag or pass. Every decision is kept below. The client’s home is left off the card on purpose.</p>
+<div class="desk"><div><h4>What matters most</h4><div id="weights"></div><div class="row" id="presets"><button id="reset">Fair AI weights</button><button id="tuned">Tuned AI weights</button></div><div id="check"></div></div>
+<div><h4>Next in line</h4><ol id="queue"></ol></div>
 <div id="card"></div></div>
-<div class="log"><h3>Decisions</h3><p id="none">None yet. Offer a bag, or pass on a client.</p><ul id="log"></ul><div class="row"><button id="undo">Undo last</button><button id="copy">Copy log</button><button id="clear">Clear log</button></div></div></section>
+<div class="log"><h4>Decisions</h4><p id="none">None yet. Offer a bag, or pass on a client.</p><ul id="log"></ul><div class="row"><button id="undo">Undo last</button><button id="copy">Copy log</button><button id="clear">Clear log</button></div></div></div>
+</section>
 
 <div class="room"><img src="photos/room.jpg" width="2200" height="1569" loading="lazy" alt="A panelled Paris dining room of about 1910, with a carved table, fringed lamp and blossom in a vase"></div>
 
-<section id="fairness" class="wrap split"><div class="pan tall"><img src="photos/chair.jpg" width="1100" height="1573" loading="lazy" alt="A carved leather chair in front of a curtained door, Paris, early 1900s"></div><div>
-<h2 class="h">The first AI turned visitors away</h2>
+<section id="test" class="wrap part" data-part><header><span>3</span><div><h2 class="h">Test</h2><p>Check whether the choice is fair, and whether it still works when resellers adapt.</p></div></header>
+<div id="fairness" class="sub split"><div class="pan tall"><img src="photos/chair.jpg" width="1100" height="1573" loading="lazy" alt="A carved leather chair in front of a curtained door, Paris, early 1900s"></div><div>
+<h3 class="s">The first AI turned visitors away</h3>
 <p>Nobody told it where clients live. Two things misled it, both planted here on purpose.</p>
 <p>In the invented sales records, staff wrongly suspect 18% of honest visitors of reselling, but only 3% of honest locals. And travellers contact more boutiques, so that number gives them away.</p>
 <p>The fair AI learns only from confirmed resales and ignores the number of boutiques. In this study, ignoring the boutiques did most of the work.</p>
 <figure><figcaption>Visitors' chance of a bag, as a share of locals' chance</figcaption><div id="fair"></div><small>Dot: overall result across 500 invented datasets. Line: the middle 90% of single runs. At 100%, chances are equal.</small></figure>
-<p>One allocation proves little. With only 50 bags, even a random draw gives visitors less than 80% of the locals' chance in <span data-v="rnd80"></span> of runs, so the test was repeated 500 times.</p></div></section>
+<p>One allocation proves little. With only 50 bags, even a random draw gives visitors less than 80% of the locals' chance in <span data-v="rnd80"></span> of runs, so the test was repeated 500 times.</p></div></div>
+<div id="hiding" class="sub split two"><div><h3 class="s">What if resellers learn to hide?</h3><p>Resellers adapt. Here, some of them start buying like honest clients, while the AI still relies on old records.</p><p>The more they hide, the more bags they get. Even when all of them hide, the fair AI gives them <span data-v="hideall"></span> of 50 bags, compared with <span data-v="hiderand"></span> under a random draw. A real house would need to retrain the AI and keep checking.</p></div>
+<figure><figcaption>Bags that go to resellers, out of 50</figcaption><div id="hide"></div><small>Averages over 500 invented datasets.</small></figure></div>
+</section>
 
-<section id="cost" class="wrap"><h2 class="h">What each rule costs</h2>
+<section class="walk" aria-label="Views of Paris, 1792"><div class="strip"><figure><img src="photos/view-1.webp" width="620" height="620" loading="lazy" alt=""><figcaption>The Louvre</figcaption></figure><figure><img src="photos/view-2.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Porte Saint-Denis</figcaption></figure><figure><img src="photos/view-3.webp" width="620" height="620" loading="lazy" alt=""><figcaption>The Tuileries</figcaption></figure><figure><img src="photos/view-4.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Place Dauphine</figcaption></figure><figure><img src="photos/view-5.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Palais Royal gardens</figcaption></figure><figure><img src="photos/view-6.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Palais du Luxembourg</figcaption></figure><figure><img src="photos/view-7.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Halle aux Draps</figcaption></figure><figure><img src="photos/view-8.webp" width="620" height="620" loading="lazy" alt=""><figcaption>The Luxembourg gardens</figcaption></figure><figure><img src="photos/view-9.webp" width="620" height="620" loading="lazy" alt=""><figcaption>Palais Royal</figcaption></figure><figure><img src="photos/view-10.webp" width="620" height="620" loading="lazy" alt=""><figcaption>The Duc d’Orléans’ stables</figcaption></figure><figure><img src="photos/view-11.webp" width="620" height="620" loading="lazy" alt=""><figcaption>The house of M. Demonville</figcaption></figure></div></section>
+
+<section id="cost-part" class="wrap part" data-part><header><span>4</span><div><h2 class="h">Cost</h2><p>Weigh what the house gives up against what it gains.</p></div></header>
+<div id="cost" class="sub"><h3 class="s">What each rule costs</h3>
 <p class="lead">The AI rules keep bags from resellers and reward patience, but their clients spend less than the biggest spenders: <span data-v="spendcut"></span> less under the fair AI, <span data-v="spendcut2"></span> under the tuned AI. The house has to decide whether that is worth it.</p>
 <div id="cmp"></div>
-<div class="mixrow"><div><h3>Every way to weigh the four factors</h3><p>Each dot is one mix of weights, tried on 200 practice datasets. Better mixes sit higher and further left. Select a dot to try it on the desk.</p>
+<p class="note">These averages come from 500 invented datasets, which assume that resellers spend more and are newer clients. Without those assumptions, the biggest spender rule gives <span data-v="fs"></span> bags to resellers, a random draw <span data-v="fr"></span> and the fair AI <span data-v="ff"></span>.</p></div>
+<div id="weighing" class="sub"><div class="mixrow"><div><h3 class="s">Try every way to weigh the factors</h3><p>Each dot is one mix of weights, tried on 200 practice datasets. Better mixes sit higher and further left. Select a dot to try it on the desk.</p>
 <p>The tuned AI was picked from these: the highest spend with no more resellers and no less loyalty than the fair AI, and an average wait of at least 16 months. It was then tested on the 500 datasets it had never seen. Its clients spend <span data-v="gain"></span> more than the fair AI's, for the same number of resellers. They have waited <span data-v="less"></span> months less.</p><p id="mixsay" aria-live="polite"></p></div><div id="mix"></div></div>
-<p class="lead">These averages come from 500 invented datasets, which assume that resellers spend more and are newer clients. Without those assumptions, the biggest spender rule gives <span data-v="fs"></span> bags to resellers, a random draw <span data-v="fr"></span> and the fair AI <span data-v="ff"></span>.</p></section>
+</div>
+</section>
 
-<section id="hiding" class="wrap split two"><div><h2 class="h">What if resellers learn to hide?</h2><p>Resellers adapt. Here, some of them start buying like honest clients, while the AI still relies on old records.</p><p>The more they hide, the more bags they get. Even when all of them hide, the fair AI gives them <span data-v="hideall"></span> of 50 bags, compared with <span data-v="hiderand"></span> under a random draw. A real house would need to retrain the AI and keep checking.</p></div>
-<figure><figcaption>Bags that go to resellers, out of 50</figcaption><div id="hide"></div><small>Averages over 500 invented datasets.</small></figure></section>
-
-<section class="sky"><div class="wrap"><h2 class="h">Would a pilot pay for itself?</h2>
+<section id="pilot" class="sky"><div class="wrap"><h3 class="s">Would a pilot pay for itself?</h3>
 <p class="lead">These figures are examples, not research. Replace them with your own.</p>
 <div class="biz"><div><div class="row" id="scen"></div><div id="inputs"></div></div><div id="money" aria-live="polite"></div></div></div></section>
 
-<section class="wrap notes"><h2 class="h">Notes</h2><dl>
+<section id="notes" class="wrap notes" data-part><h2 class="h">Notes</h2><dl>
 <dt>The score</dt><dd>Spend, years as a client, months waiting and low resale risk are each ranked from 0 to 100 against all 500 clients, then combined using the weights on the desk.</dd>
 <dt>Resale risk</dt><dd>Estimated by logistic regression from 4,000 invented past sales, using repeat purchases and how often a client asks for the models that resell best. It ranks a reseller above an honest client <span data-v="auc"></span> of the time. It has never been tested on real people.</dd>
 <dt>The reasons</dt><dd>Written by fixed rules from the same score, not by a chatbot, so they always match the ranking.</dd>
